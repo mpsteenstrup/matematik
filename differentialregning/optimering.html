@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimering med differentialregning</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Optimering med differentialregning</h1>
+
+    <!-- Top card med metode og eksempel -->
+    <div class="formula-box">
+        <h3>Fremgangsmåde ved optimering</h3>
+        <p>Når vi skal finde den største eller mindste værdi (optimum) for en størrelse, der afhænger af to variable \( x \) og \( y \), følger vi fire faste trin:</p>
+        <div class="formula-group">
+            <div><strong>1. Isolér \( y \):</strong> Brug opgavens begrænsning (betingelse) til at udtrykke \( y \) ved hjælp af \( x \).</div>
+            <div><strong>2. Opstil funktion:</strong> Indsæt udtrykket for \( y \) i den formel, der skal optimeres, så du får en funktion af én variabel, f.eks. \( A(x) \).</div>
+            <div><strong>3. Find ekstremum:</strong> Differentier funktionen og løs ligningen \( A'(x) = 0 \).</div>
+            <div><strong>4. Tjek og konkludér:</strong> Undersøg om der er tale om et maksimum eller minimum, og besvar selve spørgsmålet.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel: Størst muligt produkt</h4>
+            <p>Summen af to positive tal \( x \) og \( y \) er \( 10 \). Bestem \( x \), så produktet \( P = x \cdot y \) bliver størst muligt.</p>
+            <p><strong>Trin 1 (Isolér \( y \)):</strong> Begrænsningen er \( x + y = 10 \), hvilket giver \( y = 10 - x \).</p>
+            <p><strong>Trin 2 (Indsæt i funktion):</strong> Vi indsætter \( y \) i produktformlen:
+            $$ P(x) = x \cdot (10 - x) = 10x - x^2 $$</p>
+            <p><strong>Trin 3 (Differentier og sæt lig 0):</strong> 
+            $$ P'(x) = 10 - 2x $$
+            $$ 10 - 2x = 0 \Leftrightarrow 2x = 10 \Leftrightarrow x = 5 $$</p>
+            <p><strong>Trin 4 (Tjek):</strong> Da \( P(x) = -x^2 + 10x \) er et andengradspolynomium med \( a = -1 < 0 \), vender grenene nedad, og vi har derfor et maksimum ved \( x = 5 \).</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: To tal med en fast sum</span>
+        <p>Summen af to tal \( x \) og \( y \) er \( 20 \), dvs. \( x + y = 20 \). Vi ønsker at gøre produktet \( P = x \cdot y \) størst muligt.</p>
+        <p>Isolér \( y \), opstil funktionen \( P(x) \), og bestem den værdi af \( x \), der giver det største produkt.</p>
+        <div class="input-section">
+            <label for="q1">Værdien af \( x \):</label>
+            <input type="number" id="q1" step="0.01" placeholder="Indtast x...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 10)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Start med at skrive \( y = 20 - x \). Indsæt dette i \( P = x \cdot y \), gang ind i parentesen, og find derefter \( P'(x) = 0 \).</div>
+        <div id="sol-q1" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            1. Vi isolerer \( y \) fra \( x + y = 20 \): \( y = 20 - x \).<br>
+            2. Vi indsætter i produktet: \( P(x) = x(20 - x) = 20x - x^2 \).<br>
+            3. Vi differentierer: \( P'(x) = 20 - 2x \).<br>
+            4. Vi sætter lig nul: \( 20 - 2x = 0 \Leftrightarrow 2x = 20 \Leftrightarrow x = 10 \).<br>
+            Da \( P(x) \) er en parabel med grenene nedad, er \( x = 10 \) et maksimum.
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Tal med en fast differens</span>
+        <p>For to tal \( x \) og \( y \) gælder der, at \( y - x = 12 \). Vi ønsker at finde den mindst mulige værdi af produktet \( P = x \cdot y \).</p>
+        <p>Bestem den værdi af \( x \), der gør produktet \( P(x) \) mindst muligt.</p>
+        <div class="input-section">
+            <label for="q2">Værdien af \( x \):</label>
+            <input type="number" id="q2" step="0.01" placeholder="Indtast x...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', -6)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Læg \( x \) til på begge sider af \( y - x = 12 \) for at isolere \( y \). Indsæt derefter udtrykket for \( y \) i \( P = x \cdot y \). Husk at svaret godt kan være negativt!</div>
+        <div id="sol-q2" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            1. Vi isolerer \( y \): \( y = 12 + x \).<br>
+            2. Vi indsætter i produktet: \( P(x) = x(12 + x) = 12x + x^2 \).<br>
+            3. Vi differentierer: \( P'(x) = 12 + 2x \).<br>
+            4. Vi sætter lig nul: \( 12 + 2x = 0 \Leftrightarrow 2x = -12 \Leftrightarrow x = -6 \).<br>
+            Da \( P(x) \) er en parabel med grenene opad (\( a = 1 > 0 \)), har vi et minimum ved \( x = -6 \).
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Hegn om en rektangulær fold</span>
+        <p>En landmand har \( 80\text{ meter} \) hegn til rådighed og vil indhegne en rektangulær fold med sidelængderne \( x \) og \( y \) (begge målt i meter).</p>
+        <p>Omkredsen er givet ved \( 2x + 2y = 80 \), og arealet er \( A = x \cdot y \). Bestem sidelængden \( x \), så foldens areal bliver størst muligt.</p>
+        <div class="input-section">
+            <label for="q3">Sidelængden \( x \) (i meter):</label>
+            <input type="number" id="q3" step="0.01" placeholder="Indtast x...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 20)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Divider først hele ligningen \( 2x + 2y = 80 \) med \( 2 \). Så bliver det meget lettere at isolere \( y \).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            1. Vi isolerer \( y \): \( 2x + 2y = 80 \Leftrightarrow x + y = 40 \Leftrightarrow y = 40 - x \).<br>
+            2. Vi opstiller areal-funktionen: \( A(x) = x(40 - x) = 40x - x^2 \).<br>
+            3. Vi differentierer: \( A'(x) = 40 - 2x \).<br>
+            4. Vi sætter lig nul: \( 40 - 2x = 0 \Leftrightarrow 2x = 40 \Leftrightarrow x = 20 \).<br>
+            Arealet er størst muligt, når \( x = 20\text{ m} \) (hvilket gør folden til et kvadrat).
+        </div>
+    </div>
+
+    <!-- Opgave 4 -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Indhegning op ad en mur (med Maple)</span>
+        <p>En haveejer vil bygge et rektangulært højbed op ad en eksisterende mur, så der kun skal bruges træ til tre af siderne: to ender af længden \( x \) og én langside af længden \( y \).</p>
+        <p>Der er i alt \( 18\text{ meter} \) træ til rådighed, så \( 2x + y = 18 \). Bestem det <strong>størst mulige areal</strong> \( A \) af højbedet.</p>
+        <div class="input-section">
+            <label for="q4">Størst muligt areal \( A \) (i \(\text{m}^2\)):</label>
+            <input type="number" id="q4" step="0.01" placeholder="Indtast arealet...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 40.5)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Isolér \( y \) fra \( 2x + y = 18 \), og opstil \( A(x) = x \cdot y \). Når du har fundet \( x \) ved at løse \( A'(x) = 0 \), skal du huske at sætte \( x \) ind i \( A(x) \) for at finde selve arealet!</div>
+        <div id="sol-q4" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            1. Vi isolerer \( y \): \( 2x + y = 18 \Leftrightarrow y = 18 - 2x \).<br>
+            2. Vi opstiller areal-funktionen: \( A(x) = x(18 - 2x) = 18x - 2x^2 \).<br>
+            3. Vi differentierer: \( A'(x) = 18 - 4x \).<br>
+            4. Vi sætter lig nul: \( 18 - 4x = 0 \Leftrightarrow 4x = 18 \Leftrightarrow x = 4{,}5 \).<br>
+            5. Vi beregner det maksimale areal: \( A(4{,}5) = 18 \cdot 4{,}5 - 2 \cdot (4{,}5)^2 = 81 - 40{,}5 = 40{,}5\text{ m}^2 \).
+        </div>
+    </div>
+
+    <!-- Forståelsesopgave (uden "Forståelsesopgave" i overskriften) -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Tjek på metoden</span>
+        <p>En elev skal finde den mindst mulige værdi af \( S = x^2 + y \) under begrænsningen \( 3x + y = 12 \). Eleven når frem til udtrykket \( S(x) = x^2 - 3x + 12 \) og finder derefter, at \( S'(x) = 0 \) giver \( x = 1{,}5 \).</p>
+        <p>Hvilket af følgende udsagn er korrekt?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q5" value="1"> Eleven har lavet en fortegnsfejl ved isolation af \( y \), så \( S(x) \) burde være \( x^2 + 3x + 12 \).</label><br><br>
+            <label><input type="radio" name="q5" value="2"> Eleven har regnet rigtigt, og \( x = 1{,}5 \) giver et minimum, fordi \( S(x) \) er en parabel med grenene opad.</label><br><br>
+            <label><input type="radio" name="q5" value="3"> Eleven har fundet et maksimum, fordi \( S'(1{,}5) = 0 \).</label><br><br>
+            <label><input type="radio" name="q5" value="4"> Det er ikke muligt at bruge \( S'(x) = 0 \), fordi begrænsningen ikke er sat lig nul.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadioAnswer('q5', '2')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Tjek først om \( 3x + y = 12 \) giver \( y = 12 - 3x \). Se derefter på fortegnet foran \( x^2 \) i \( S(x) \) for at afgøre, om grafen har et toppunkt opad eller nedad.</div>
+        <div id="sol-q5" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            Det korrekte udsagn er det <strong>andet udsagn</strong>.<br>
+            Fra \( 3x + y = 12 \) får vi \( y = 12 - 3x \). Indsat i \( S = x^2 + y \) giver det \( S(x) = x^2 + 12 - 3x = x^2 - 3x + 12 \).<br>
+            Differentieres dette, fås \( S'(x) = 2x - 3 \), som er \( 0 \) når \( x = 1{,}5 \). Da koefficienten foran \( x^2 \) er positiv (\( a = 1 \)), vender parablens grene opad, og toppunktet er derfor et minimum.
+        </div>
+    </div>
+
+    <!-- Sidste mere krævende opgave (uden "krævende opgave" i overskriften) -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Den åbne kasse (med Maple)</span>
+        <p>En kasse med kvadratisk bund og uden låg skal have et rumfang på \( V = 32\text{ liter} \) (\( 32\text{ dm}^3 \)). Bundens sidelængde kaldes \( x \), og kassens højde kaldes \( y \) (begge målt i \(\text{dm}\)).</p>
+        <p>Rumfanget er givet ved \( x^2 \cdot y = 32 \). Overfladearealet \( O \) af kassen (bund + fire sider) er givet ved:
+        $$ O = x^2 + 4xy $$
+        Bestem bundens sidelængde \( x \), så kassens overfladeareal (materialeforbrug) bliver <strong>mindst muligt</strong>.</p>
+        <div class="input-section">
+            <label for="q6">Bundens sidelængde \( x \) (i \(\text{dm}\)):</label>
+            <input type="number" id="q6" step="0.01" placeholder="Indtast x...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', 4)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box" style="display: none;"><strong>Hint:</strong> Isolér \( y \) ved at dividere med \( x^2 \): \( y = \frac{32}{x^2} \). Når du indsætter det i \( O \), kan du forkorte et \( x \) væk, så du får \( O(x) = x^2 + \frac{128}{x} \). Husk at \( \left(\frac{1}{x}\right)' = -\frac{1}{x^2} \).</div>
+        <div id="sol-q6" class="sol-box" style="display: none;">
+            <strong>Løsning:</strong><br>
+            1. Vi isolerer \( y \) fra rumfanget: \( x^2 \cdot y = 32 \Leftrightarrow y = \frac{32}{x^2} \).<br>
+            2. Vi indsætter i formlen for overfladearealet:
+            $$ O(x) = x^2 + 4x \cdot \frac{32}{x^2} = x^2 + \frac{128}{x} $$
+            3. Vi differentierer \( O(x) \) (husk at \( \frac{128}{x} = 128 \cdot x^{-1} \)):
+            $$ O'(x) = 2x - \frac{128}{x^2} $$
+            4. Vi sætter \( O'(x) = 0 \):
+            $$ 2x - \frac{128}{x^2} = 0 \Leftrightarrow 2x = \frac{128}{x^2} \Leftrightarrow 2x^3 = 128 \Leftrightarrow x^3 = 64 \Leftrightarrow x = \sqrt[3]{64} = 4 $$
+            5. Da \( O'(x) < 0 \) for \( 0 < x < 4 \) og \( O'(x) > 0 \) for \( x > 4 \), er der tale om et minimum. Sidelængden skal altså være \( x = 4\text{ dm} \).
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const box = document.getElementById(id);
+        if (box.style.display === "none" || box.style.display === "") {
+            box.style.display = "block";
+        } else {
+            box.style.display = "none";
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const inputEl = document.getElementById(id);
+        const feedbackEl = document.getElementById("feedback-" + id);
+        const userVal = parseFloat(inputEl.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedbackEl.textContent = "Indtast venligst et tal.";
+            feedbackEl.className = "feedback incorrect";
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.05) {
+            feedbackEl.textContent = "Flot! Dit svar er rigtigt.";
+            feedbackEl.className = "feedback correct";
+        } else {
+            feedbackEl.textContent = "Ikke helt rigtigt. Prøv igen, eller brug hintet til at komme videre.";
+            feedbackEl.className = "feedback incorrect";
+        }
+    }
+
+    function checkRadioAnswer(name, correctVal) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const feedbackEl = document.getElementById("feedback-" + name);
+
+        if (!selected) {
+            feedbackEl.textContent = "Vælg venligst et af udsagnene ovenfor.";
+            feedbackEl.className = "feedback incorrect";
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedbackEl.textContent = "Helt rigtigt! Godt gennemskuet.";
+            feedbackEl.className = "feedback correct";
+        } else {
+            feedbackEl.textContent = "Det er desværre ikke det rigtige udsagn. Prøv at tjekke udregningerne i opgaven igen.";
+            feedbackEl.className = "feedback incorrect";
+        }
+    }
+</script>
+
+</body>
+</html>
