@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Differential-Runner 3D</title>
+    <!-- Three.js til ægte 3D-grafik i browseren -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Courier New', Courier, monospace;
+            user-select: none;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+
+        /* HUD / Spille-brugerflade */
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ff66;
+            font-size: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.7);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #task-panel {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #00ff66;
+            background: rgba(0, 20, 5, 0.85);
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 26px;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 10;
+            animation: pulse 2s infinite alternate;
+        }
+
+        #task-sub {
+            font-size: 18px;
+            color: #88ffaa;
+            margin-top: 5px;
+        }
+
+        /* Skærm-overlays */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 10, 2, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #00ff66;
+            z-index: 20;
+            text-align: center;
+        }
+
+        .btn {
+            background: #003311;
+            color: #00ff66;
+            border: 2px solid #00ff66;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #00ff66;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.8);
+        }
+
+        #gameover-screen, #start-screen {
+            display: flex;
+        }
+
+        #controls-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00ff66;
+            font-size: 16px;
+            background: rgba(0, 15, 5, 0.7);
+            padding: 8px 20px;
+            border: 1px solid #00ff66;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #feedback {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            font-weight: bold;
+            z-index: 15;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            opacity: 0;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .correct { color: #00ff66; }
+        .wrong { color: #ff3333; }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 15px rgba(0, 255, 102, 0.3); }
+            to { box-shadow: 0 0 30px rgba(0, 255, 102, 0.7); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hud">
+        <div>POINT: <span id="score-val">0</span></div>
+        <div>LIV: <span id="lives-val">❤❤❤</span></div>
+        <div>HASTIGHED: <span id="speed-val">20</span> m/s</div>
+    </div>
+
+    <div id="task-panel">
+        <div id="task-func">f(x) = 2x²</div>
+        <div id="task-sub">Find f'(2)</div>
+    </div>
+
+    <div id="feedback">RIGTIGT!</div>
+
+    <div id="controls-hint">👈 [A / Venstre pil] &nbsp;&nbsp;&nbsp; [D / Højre pil] 👉 (Skift spor)</div>
+
+    <!-- START SKÆRM -->
+    <div id="start-screen" class="overlay">
+        <h1 style="font-size: 42px; margin-bottom: 10px; text-shadow: 0 0 15px #00ff66;">DIFFERENTIAL-RUNNER 3D</h1>
+        <p style="font-size: 18px; max-width: 600px; line-height: 1.6; color: #88ffaa;">
+            Du løber fremad i en grøn 3D-tunnel! Der dukker opgaver op i differentialregning.<br><br>
+            Brug <b>A / D</b> eller <b>Piltasterne</b> til at skifte mellem de 3 spor (Venstre, Midten, Højre) og løb igennem porten med det rigtige facit!
+        </p>
+        <button class="btn" onclick="startGame()">START SPIL</button>
+    </div>
+
+    <!-- GAME OVER SKÆRM -->
+    <div id="gameover-screen" class="overlay" style="display: none;">
+        <h1 style="font-size: 48px; color: #ff3333; text-shadow: 0 0 15px #ff3333;">SPILLET SLUT</h1>
+        <p style="font-size: 24px; margin: 10px 0;">Flot forsøgt!</p>
+        <p style="font-size: 20px;">Du opnåede <span id="final-score" style="color: #00ff66; font-weight: bold;">0</span> point.</p>
+        <button class="btn" onclick="startGame()">PRØV IGEN</button>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script>
+        // --- SPIL DATA / MATEMATIKOPGAVER (100 % kvalitetstjekket!) ---
+        const OPAGVER = [
+            { func: "f(x) = x²", sub: "Find f'(3)", answer: 6, options: [3, 6, 9] },
+            { func: "f(x) = 2x²", sub: "Find f'(2)", answer: 8, options: [4, 8, 12] },
+            { func: "f(x) = 3x²", sub: "Find f'(1)", answer: 6, options: [3, 6, 9] },
+            { func: "f(x) = x³", sub: "Find f'(2)", answer: 12, options: [6, 8, 12] },
+            { func: "f(x) = 4x", sub: "Find f'(5)", answer: 4, options: [4, 5, 20] },
+            { func: "f(x) = x² + 2x", sub: "Find f'(2)", answer: 6, options: [4, 6, 8] },
+            { func: "f(x) = 3x² - 4x", sub: "Find f'(2)", answer: 8, options: [2, 4, 8] },
+            { func: "f(x) = x² + 5", sub: "Find f'(3)", answer: 6, options: [6, 11, 14] },
+            { func: "f(x) = -x²", sub: "Find f'(2)", answer: -4, options: [-2, -4, 4] },
+            { func: "f(x) = 2x³", sub: "Find f'(1)", answer: 6, options: [2, 6, 8] },
+            { func: "f(x) = 5x + 7", sub: "Find f'(10)", answer: 5, options: [5, 10, 57] },
+            { func: "f(x) = x² - x", sub: "Find f'(3)", answer: 5, options: [2, 5, 6] },
+            { func: "f(x) = 4x²", sub: "Find f'(1)", answer: 8, options: [4, 8, 16] },
+            { func: "f(x) = 2x² + 3x", sub: "Find f'(0)", answer: 3, options: [0, 3, 5] },
+            { func: "f(x) = x³ - 2x", sub: "Find f'(2)", answer: 10, options: [4, 8, 10] },
+            { func: "f(x) = 0.5x²", sub: "Find f'(4)", answer: 4, options: [2, 4, 8] }
+        ];
+
+        // --- GLOBAL SPIL-TILSTAND ---
+        let scene, camera, renderer;
+        let tunnelSegments = [];
+        let gates = [];
+        let currentLane = 1; // 0 = venstre, 1 = midt, 2 = højre
+        let targetX = 0;
+        const LANE_WIDTH = 4.5;
+        const LANES_X = [-LANE_WIDTH, 0, LANE_WIDTH];
+
+        let score = 0;
+        let lives = 3;
+        let speed = 20; // Meget rolig startfart (9 enheder i sekundet)
+        let playerZ = 0;
+        let gameActive = false;
+
+        let currentQuestion = null;
+        let questionZ = -140; // Hvor næste port befinder sig
+
+        // Lyd-effekter ved hjælp af Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                if (type === 'sawtooth') osc.frequency.exponentialRampToValueAtTime(freq / 2, audioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        // --- OPSÆTNING AF 3D ---
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            container.innerHTML = '';
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x001104, 0.012);
+
+            camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 1.8, 0); // Førstepersonshøjde
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000802, 1);
+            container.appendChild(renderer.domElement);
+
+            // Lys
+            const ambientLight = new THREE.AmbientLight(0x004411);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0x00ff66, 1.5, 50);
+            pointLight.position.set(0, 5, -5);
+            camera.add(pointLight);
+            scene.add(camera);
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // --- GENERERING AF VERDENEN ---
+        function createTunnelSegment(zPos) {
+            const group = new THREE.Group();
+            group.position.z = zPos;
+
+            const material = new THREE.MeshBasicMaterial({
+                color: 0x00aa33,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.35
+            });
+
+            // Gulv
+            const floorGeo = new THREE.PlaneGeometry(16, 40, 6, 4);
+            const floor = new THREE.Mesh(floorGeo, material);
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.y = 0;
+            group.add(floor);
+
+            // Loft og vægge som wireframe kasser/ringe
+            const outerGeo = new THREE.BoxGeometry(16, 7, 40, 4, 3, 4);
+            const tunnel = new THREE.Mesh(outerGeo, material);
+            tunnel.position.y = 3.5;
+            group.add(tunnel);
+
+            // Vejstriber (vognbane-delere)
+            const stripeMat = new THREE.MeshBasicMaterial({ color: 0x00ff44 });
+            for (let i = 0; i < 4; i++) {
+                const line1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 5), stripeMat);
+                line1.position.set(-LANE_WIDTH / 2, 0.02, -20 + i * 12);
+                const line2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 5), stripeMat);
+                line2.position.set(LANE_WIDTH / 2, 0.02, -20 + i * 12);
+                group.add(line1, line2);
+            }
+
+            scene.add(group);
+            tunnelSegments.push(group);
+        }
+
+        function createGates(zPos) {
+            // Vælg tilfældig differentialopgave
+            currentQuestion = OPAGVER[Math.floor(Math.random() * OPAGVER.length)];
+            
+            // Opdater HUD med tekst
+            document.getElementById('task-func').innerText = currentQuestion.func;
+            document.getElementById('task-sub').innerText = currentQuestion.sub;
+
+            const gateGroup = new THREE.Group();
+            gateGroup.position.z = zPos;
+
+            const options = [...currentQuestion.options];
+            
+            for (let i = 0; i < 3; i++) {
+                const laneX = LANES_X[i];
+
+                // Port-ramme
+                const frameMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, wireframe: true });
+                const frameGeo = new THREE.BoxGeometry(3.6, 5, 1);
+                const frame = new THREE.Mesh(frameGeo, frameMat);
+                frame.position.set(laneX, 2.5, 0);
+                gateGroup.add(frame);
+
+                // Port-gardin (halvgennemsigtig)
+                const curtainMat = new THREE.MeshBasicMaterial({
+                    color: 0x005522,
+                    transparent: true,
+                    opacity: 0.4,
+                    side: THREE.DoubleSide
+                });
+                const curtain = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 4.6), curtainMat);
+                curtain.position.set(laneX, 2.5, 0);
+                gateGroup.add(curtain);
+
+                // Tal-skilt (3D tekst simuleret med canvas)
+                const textCanvas = document.createElement('canvas');
+                textCanvas.width = 256;
+                textCanvas.height = 128;
+                const ctx = textCanvas.getContext('2d');
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, 256, 128);
+                ctx.fillStyle = '#00ff66';
+                ctx.font = 'bold 70px Courier New';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = '#00ff66';
+                ctx.shadowBlur = 15;
+                ctx.fillText(options[i], 128, 64);
+
+                const texture = new THREE.CanvasTexture(textCanvas);
+                const labelMat = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+                const label = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.2), labelMat);
+                label.position.set(laneX, 2.5, 0.6);
+                gateGroup.add(label);
+            }
+
+            scene.add(gateGroup);
+            gates.push(gateGroup);
+            questionZ = zPos;
+        }
+
+        // --- SPILSTYRING (INPUT) ---
+        window.addEventListener('keydown', (e) => {
+            if (!gameActive) return;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                if (currentLane > 0) {
+                    currentLane--;
+                    playSound(350, 'sine', 0.08);
+                }
+            }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                if (currentLane < 2) {
+                    currentLane++;
+                    playSound(450, 'sine', 0.08);
+                }
+            }
+        });
+
+        // --- SPIL CYKLUS (GAME LOOP) ---
+        let lastTime = 0;
+
+        function animate(time) {
+            if (!gameActive) return;
+            requestAnimationFrame(animate);
+
+            const delta = Math.min((time - lastTime) / 1000, 0.1);
+            lastTime = time;
+
+            // Bevægelse fremad
+            playerZ -= speed * delta;
+            camera.position.z = playerZ;
+
+            // Blød sideværts bevægelse (skift spor)
+            targetX = LANES_X[currentLane];
+            camera.position.x += (targetX - camera.position.x) * 12 * delta;
+
+            // Lille op/ned "løbe"-bouncing
+            camera.position.y = 1.8 + Math.sin(playerZ * 0.4) * 0.05;
+
+            // Genbrug tunnel-segmenter foran spilleren
+            tunnelSegments.forEach(seg => {
+                if (seg.position.z > playerZ + 40) {
+                    seg.position.z -= 280; // Flyt bagest i køen (større loop)
+                }
+            });
+
+            // Tjek om spilleren når porten
+            gates.forEach((gateGroup, index) => {
+                if (playerZ <= gateGroup.position.z + 1.5 && playerZ >= gateGroup.position.z - 2) {
+                    // Find ud af hvilket indeks det rigtige svar har
+                    const correctLaneIndex = currentQuestion.options.indexOf(currentQuestion.answer);
+                    
+                    if (currentLane === correctLaneIndex) {
+                        // RIGTIGT!
+                        score += 100;
+                        speed = Math.min(speed + 0.3, 50); // Stiger kun en lille smule, max 14
+                        document.getElementById('score-val').innerText = score;
+                        document.getElementById('speed-val').innerText = Math.round(speed);
+
+                        showFeedback("RIGTIGT! +100 point", true);
+                        playSound(600, 'triangle', 0.15);
+                        setTimeout(() => playSound(900, 'triangle', 0.25), 100);
+                    } else {
+                        // FORKERT!
+                        lives--;
+                        updateLivesDisplay();
+                        showFeedback(`FORKERT! f'(${currentQuestion.sub.match(/\d+/)[0]}) = ${currentQuestion.answer}`, false);
+                        playSound(180, 'sawtooth', 0.4);
+
+                        if (lives <= 0) {
+                            gameOver();
+                        }
+                    }
+
+                    // Fjern den gamle port og lav en ny langt forude
+                    scene.remove(gateGroup);
+                    gates.splice(index, 1);
+
+                    // Generer næste port med rigelig tænkeafstand (110 enheder fremme)
+                    createGates(playerZ - 110);
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        function showFeedback(text, isCorrect) {
+            const fb = document.getElementById('feedback');
+            fb.innerText = text;
+            fb.className = isCorrect ? 'correct' : 'wrong';
+            fb.style.opacity = '1';
+            setTimeout(() => {
+                fb.style.opacity = '0';
+            }, 2500);
+        }
+
+        function updateLivesDisplay() {
+            let hearts = "";
+            for (let i = 0; i < 3; i++) {
+                hearts += i < lives ? "❤" : "🖤";
+            }
+            document.getElementById('lives-val').innerText = hearts;
+        }
+
+        // --- START & STOP ---
+        function startGame() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('gameover-screen').style.display = 'none';
+
+            // Reset variabler
+            score = 0;
+            lives = 3;
+            speed = 20; // Giver ca. 16 sekunder til første port!
+            playerZ = 0;
+            currentLane = 1;
+            targetX = 0;
+            tunnelSegments = [];
+            gates = [];
+
+            document.getElementById('score-val').innerText = score;
+            document.getElementById('speed-val').innerText = Math.round(speed);
+            updateLivesDisplay();
+
+            init3D();
+
+            // Byg start-tunnel (8 segmenter)
+            for (let i = 0; i < 8; i++) {
+                createTunnelSegment(-i * 40);
+            }
+
+            // Første port - masser af tid til at starte (-140 meter fremme)
+            createGates(-140);
+
+            gameActive = true;
+            lastTime = performance.now();
+            requestAnimationFrame(animate);
+        }
+
+        function gameOver() {
+            gameActive = false;
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('gameover-screen').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
