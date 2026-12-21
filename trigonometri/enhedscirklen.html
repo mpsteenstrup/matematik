@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhedscirklen</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Enhedscirklen</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Definition af cosinus, sinus og tangens</h3>
+        <p>Enhedscirklen er en cirkel med centrum i \((0,0)\) og radius \(1\). Når en vinkel \(a\) (i grader) afsættes fra den positive del af \(x\)-aksen i moduret retning, skærer vinkelbenet cirklen i et retningspunkt \(P = (\cos(a), \sin(a))\).</p>
+        <div class="formula-group">
+            <div><strong>Cosinus:</strong> \(\cos(a)\) er førstekoordinaten (\(x\)-værdien) til retningspunktet.</div>
+            <div><strong>Sinus:</strong> \(\sin(a)\) er andenkoordinaten (\(y\)-værdien) til retningspunktet.</div>
+            <div><strong>Tangens:</strong> \(\tan(a) = \frac{\sin(a)}{\cos(a)}\) er \(y\)-værdien, hvor det forlængede vinkelben skærer den lodrette tangent \(x = 1\).</div>
+        </div>
+        <p>Brug det interaktive værktøj i Desmos til at udforske og løse opgaverne: <a href="https://www.desmos.com/calculator/xhmrrgeaut" target="_blank" rel="noopener noreferrer">Åbn enhedscirklen i Desmos</a>.</p>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Aflæsning ved \(a = 30^\circ\)</h4>
+            <p>Indstilles skyderen i Desmos til \(a = 30\), kan man aflæse følgende værdier:</p>
+            <ul>
+                <li>\(\cos(30^\circ) \approx 0{,}87\) (det røde punkt på \(x\)-aksen: \((0{,}86603, 0)\))</li>
+                <li>\(\sin(30^\circ) = 0{,}5\) (det lilla punkt på \(y\)-aksen: \((0, 0{,}5)\))</li>
+                <li>\(\tan(30^\circ) \approx 0{,}58\) (det grønne punkt på \(y\)-aksen: \((0, 0{,}57735)\))</li>
+            </ul>
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Retningspunktet i 2. kvadrant</h4>
+            <p>Hvis vinklen er \(a = 150^\circ\), ligger retningspunktet i 2. kvadrant (øverst til venstre). Her er \(x\)-værdien negativ, mens \(y\)-værdien stadig er positiv:</p>
+            <p>$$ \cos(150^\circ) \approx -0{,}87 \quad \text{og} \quad \sin(150^\circ) = 0{,}5 $$</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Aflæs cosinus</span>
+        <p>Indstil vinklen til \(a = 60^\circ\) i Desmos. Hvad er værdien af \(\cos(60^\circ)\)?</p>
+        <div class="input-section">
+            <label for="q1">\(\cos(60^\circ) = \)</label>
+            <input type="number" id="q1" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 0.5)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Træk skyderen til \(a = 60\) i Desmos, og kig på førstekoordinaten til det røde punkt på \(x\)-aksen (eller aflæs linje 2 i venstre side).</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Ved \(a = 60^\circ\) aflæses \(x\)-koordinaten på enhedscirklen til \(\cos(60^\circ) = 0{,}5\).</div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Aflæs tangens</span>
+        <p>Indstil vinklen til \(a = 45^\circ\) i Desmos. Hvad er værdien af \(\tan(45^\circ)\)?</p>
+        <div class="input-section">
+            <label for="q2">\(\tan(45^\circ) = \)</label>
+            <input type="number" id="q2" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 1)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Ved \(45^\circ\) er \(\cos(a)\) og \(\sin(a)\) lige store. Hvad giver det, når du dividerer et tal med sig selv?</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Ved \(a = 45^\circ\) skærer vinkelbenets forlængelse tangenten \(x=1\) i punktet \((1, 1)\). Dermed er \(\tan(45^\circ) = 1\).</div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Find vinklen ud fra sinus</span>
+        <p>Find en vinkel \(a\) i 1. kvadrant (mellem \(0^\circ\) og \(90^\circ\)), hvor \(\sin(a) = 0{,}5\). Angiv vinklen i grader.</p>
+        <div class="input-section">
+            <label for="q3">\(a = \)</label>
+            <input type="number" id="q3" step="1" placeholder="Indtast vinkel i grader...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 30)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Træk skyderen i Desmos mellem \(0\) og \(90\), indtil det lilla punkt på \(y\)-aksen rammer præcis \((0, 0{,}5)\).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> På enhedscirklen er \(y\)-værdien \(0{,}5\) i 1. kvadrant, når vinklen er \(a = 30^\circ\).</div>
+    </div>
+
+    <!-- Opgave 4 -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Symmetri i 2. kvadrant</span>
+        <p>Der findes også en vinkel \(a\) i 2. kvadrant (mellem \(90^\circ\) og \(180^\circ\)), hvor \(\sin(a) = 0{,}5\). Hvad er denne vinkel i grader?</p>
+        <div class="input-section">
+            <label for="q4">\(a = \)</label>
+            <input type="number" id="q4" step="1" placeholder="Indtast vinkel i grader...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 150)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> På grund af symmetri omkring \(y\)-aksen har \(a\) og \(180^\circ - a\) samme sinusværdi. Du kan også trække skyderen i Desmos forbi \(90\).</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(\sin(180^\circ - a) = \sin(a)\), får vi \(a = 180^\circ - 30^\circ = 150^\circ\).</div>
+    </div>
+
+    <!-- Opgave 5 (Multiple choice) -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Fortegn i 3. kvadrant</span>
+        <p>Forestil dig en vinkel \(a\) mellem \(180^\circ\) og \(270^\circ\) (3. kvadrant). Hvilket udsagn er rigtigt?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q5" value="a"> \(\cos(a) > 0\) og \(\sin(a) > 0\)</label><br>
+            <label><input type="radio" name="q5" value="b"> \(\cos(a) < 0\) og \(\sin(a) > 0\)</label><br>
+            <label><input type="radio" name="q5" value="c"> \(\cos(a) < 0\) og \(\sin(a) < 0\)</label><br>
+            <label><input type="radio" name="q5" value="d"> \(\cos(a) > 0\) og \(\sin(a) < 0\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q5', 'c')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Prøv f.eks. at sætte \(a = 220\) i Desmos, og se om retningspunktet ligger til venstre eller højre for \(y\)-aksen, samt over eller under \(x\)-aksen.</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> I 3. kvadrant ligger retningspunktet både til venstre for \(y\)-aksen (\(x < 0\)) og under \(x\)-aksen (\(y < 0\)). Derfor er både \(\cos(a) < 0\) og \(\sin(a) < 0\).</div>
+    </div>
+
+    <!-- Opgave 6 (Mere krævende) -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Enhedscirklens koordinater</span>
+        <p>For en ukendt vinkel \(a\) i 4. kvadrant (\(270^\circ < a < 360^\circ\)) gælder det, at \(\cos(a) = 0{,}6\). Brug grundrelationen \(\cos^2(a) + \sin^2(a) = 1\) (eller prøv dig frem i Desmos) til at bestemme \(\sin(a)\).</p>
+        <div class="input-section">
+            <label for="q6">\(\sin(a) = \)</label>
+            <input type="number" id="q6" step="0.01" placeholder="Indtast svar (husk evt. fortegn)...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', -0.8)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box" style="display: none;"><strong>Hint:</strong> Isolér \(\sin^2(a)\) i grundrelationen: \(\sin^2(a) = 1 - 0{,}6^2\). Husk at tjekke, om \(y\)-værdien (sinus) er positiv eller negativ i 4. kvadrant!</div>
+        <div id="sol-q6" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi indsætter \(\cos(a) = 0{,}6\) i grundrelationen:
+            $$ 0{,}6^2 + \sin^2(a) = 1 \iff 0{,}36 + \sin^2(a) = 1 \iff \sin^2(a) = 0{,}64 $$
+            Da \(a\) ligger i 4. kvadrant, er \(y\)-koordinaten negativ. Dermed er \(\sin(a) = -\sqrt{0{,}64} = -0{,}8\).
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
