@@ -6,7 +6,7 @@
 ## Trigonometri
 
 * [Retvinklede trekanter](https://mpsteenstrup.github.io/matematik/retvinklet.html)
-* [Enhedscirklen](https://mpsteenstrup.github.io/matematik/trigonometri/enhedscirklen.html.html)
+* [Enhedscirklen](https://mpsteenstrup.github.io/matematik/trigonometri/enhedscirklen.html)
 * [Sinusrelationen](https://mpsteenstrup.github.io/matematik/sinus.html)
 * [Cosinusrelationen](https://mpsteenstrup.github.io/matematik/cosinus.html)
 * [To ligninger](https://mpsteenstrup.github.io/matematik/to_ligninger.html)
