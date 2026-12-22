@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bevis for afstandsformlen</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bevis for afstandsformlen</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Sætning: Afstanden mellem to punkter</h3>
+        <p>Den korteste afstand mellem to punkter \(P_1(x_1, y_1)\) og \(P_2(x_2, y_2)\) i et koordinatsystem er givet ved formlen:</p>
+        $$ dist(P_1 P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+        <div class="formula-group">
+            <div><strong>Formål med denne side:</strong> Du skal selv tegne en hjælpefigur og gennemføre beviset skridt for skridt, så du forstår <em>hvorfor</em> formlen ser sådan ud.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Hjælpefigur til beviset</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Skitse af den retvinklede trekant</h4>
+            <p>Start med at tegne dit eget koordinatsystem i hæftet med to punkter \(P_1(x_1, y_1)\) og \(P_2(x_2, y_2)\) i 1. kvadrant. Indtegn herefter et tredje punkt \(R(x_2, y_1)\), så du danner en retvinklet trekant \(\triangle P_1 R P_2\).</p>
+            <svg viewBox="0 0 360 240" width="100%" style="max-width: 420px; display: block; margin: 15px auto; background: #fafafa; border: 1px solid #ddd; border-radius: 6px;">
+                <!-- Akser -->
+                <line x1="30" y1="210" x2="340" y2="210" stroke="#333" stroke-width="2" />
+                <line x1="40" y1="220" x2="40" y2="20" stroke="#333" stroke-width="2" />
+                <text x="342" y="214" font-size="14" font-style="italic">x</text>
+                <text x="36" y="16" font-size="14" font-style="italic">y</text>
+
+                <!-- Stiplede hjælpelinjer til akser -->
+                <line x1="90" y1="160" x2="90" y2="210" stroke="#999" stroke-dasharray="4" />
+                <line x1="40" y1="160" x2="90" y2="160" stroke="#999" stroke-dasharray="4" />
+                <line x1="270" y1="60" x2="270" y2="210" stroke="#999" stroke-dasharray="4" />
+                <line x1="40" y1="60" x2="270" y2="60" stroke="#999" stroke-dasharray="4" />
+
+                <!-- Koordinatmærker -->
+                <text x="83" y="226" font-size="13">x₁</text>
+                <text x="263" y="226" font-size="13">x₂</text>
+                <text x="20" y="164" font-size="13">y₁</text>
+                <text x="20" y="64" font-size="13">y₂</text>
+
+                <!-- Trekant -->
+                <line x1="90" y1="160" x2="270" y2="160" stroke="#2b6cb0" stroke-width="2.5" />
+                <line x1="270" y1="160" x2="270" y2="60" stroke="#2b6cb0" stroke-width="2.5" />
+                <line x1="90" y1="160" x2="270" y2="60" stroke="#c53030" stroke-width="3" />
+
+                <!-- Ret vinkel -->
+                <rect x="256" y="146" width="14" height="14" fill="none" stroke="#2b6cb0" stroke-width="1.5" />
+
+                <!-- Punkter -->
+                <circle cx="90" cy="160" r="5" fill="#111" />
+                <circle cx="270" cy="60" r="5" fill="#111" />
+                <circle cx="270" cy="160" r="4" fill="#2b6cb0" />
+
+                <!-- Labels -->
+                <text x="55" y="148" font-size="13" font-weight="bold">P₁(x₁, y₁)</text>
+                <text x="278" y="60" font-size="13" font-weight="bold">P₂(x₂, y₂)</text>
+                <text x="278" y="168" font-size="13" font-weight="bold">R(x₂, y₁)</text>
+                <text x="155" y="178" font-size="13" fill="#2b6cb0">a = x₂ - x₁</text>
+                <text x="278" y="114" font-size="13" fill="#2b6cb0">b = y₂ - y₁</text>
+                <text x="145" y="100" font-size="13" fill="#c53030" font-weight="bold">c = dist(P₁P₂)</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Trin 1: Tegning og forståelse -->
+    <div class="card">
+        <span class="task-title">Trin 1: Tegn punkterne og forstå notationen</span>
+        <p>Tegn et koordinatsystem i dit kladdehæfte (eller brug GeoGebra), og afsæt to vilkårlige punkter \(P_1\) og \(P_2\) – uden at sætte tal på akserne. Skriv derefter \(P_1(x_1, y_1)\) og \(P_2(x_2, y_2)\) ved punkterne.</p>
+        <p><strong>Forklar for dig selv eller din sidemakker:</strong> Hvad betyder de små tal (indeksene \(1\) og \(2\)) i \(x_1, y_1\) og \(x_2, y_2\)?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q1" value="a"> De betyder, at man skal gange koordinaterne med 1 og 2.</label><br>
+            <label><input type="radio" name="q1" value="b"> De er blot navne/numre, der holder styr på, hvilket punkt (\(P_1\) eller \(P_2\)) \(x\)- og \(y\)-koordinaten hører til.</label><br>
+            <label><input type="radio" name="q1" value="c"> De angiver, hvilken kvadrant punkterne ligger i.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q1', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Hvis vi bare skrev \(P(x, y)\) ved begge punkter, ville vi ikke kunne kende forskel på dem i en formel.</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Indeksene \(1\) og \(2\) er udelukkende navne, så vi kan kende forskel på førstekoordinat og andenkoordinat for henholdsvis punkt 1 (\(P_1\)) og punkt 2 (\(P_2\)).</div>
+    </div>
+
+    <!-- Trin 2: Den retvinklede trekant -->
+    <div class="card">
+        <span class="task-title">Trin 2: Konstruér den retvinklede trekant</span>
+        <p>Tegn en vandret linje fra \(P_1\) og en lodret linje ned fra \(P_2\). De to linjer mødes i et nyt punkt \(R\), så der dannes en retvinklet trekant \(\triangle P_1 R P_2\).</p>
+        <p>Hvad må koordinaterne til det nye hjørnepunkt \(R\) være?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q2" value="a"> \(R(x_1, y_2)\)</label><br>
+            <label><input type="radio" name="q2" value="b"> \(R(x_2, y_1)\)</label><br>
+            <label><input type="radio" name="q2" value="c"> \(R(x_2 - x_1, y_2 - y_1)\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q2', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Punktet \(R\) ligger direkte under \(P_2\) (samme \(x\)-koordinat som \(P_2\)) og direkte til højre for \(P_1\) (samme \(y\)-koordinat som \(P_1\)).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(R\) deler \(x\)-værdi med \(P_2\) og \(y\)-værdi med \(P_1\), får punktet koordinaterne \(R(x_2, y_1)\).</div>
+    </div>
+
+    <!-- Trin 3: Kateternes længder -->
+    <div class="card">
+        <span class="task-title">Trin 3: Udtryk de to kateter</span>
+        <p>Se på din tegning. Den korteste vej mellem \(P_1\) og \(P_2\) er hypotenusen i din retvinklede trekant. Hvad er længderne af den vandrette katete (\(|P_1 R|\)) og den lodrette katete (\(|R P_2|\))?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q3" value="a"> Vandret: \(x_2 + x_1\), Lodret: \(y_2 + y_1\)</label><br>
+            <label><input type="radio" name="q3" value="b"> Vandret: \(x_2 - x_1\), Lodret: \(y_2 - y_1\)</label><br>
+            <label><input type="radio" name="q3" value="c"> Vandret: \(x_2 \cdot x_1\), Lodret: \(y_2 \cdot y_1\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q3', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Hvis \(P_1\) har \(x_1 = 2\) og \(P_2\) har \(x_2 = 5\), så er den vandrette længde \(3\). Hvordan regner du \(3\) ud fra \(5\) og \(2\)?</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> Forskellen mellem de to \(x\)-koordinater giver den vandrette katete \(x_2 - x_1\), og forskellen mellem de to \(y\)-koordinater giver den lodrette katete \(y_2 - y_1\).</div>
+    </div>
+
+    <!-- Trin 4: Koblingen til Pythagoras -->
+    <div class="card">
+        <span class="task-title">Trin 4: Koblingen til Pythagoras' sætning</span>
+        <p>Nu bruger vi Pythagoras' sætning \(a^2 + b^2 = c^2\) på den retvinklede trekant \(\triangle P_1 R P_2\), hvor \(c = dist(P_1 P_2)\). Sæt udtrykkene for de to kateter ind i stedet for \(a\) og \(b\):</p>
+        $$ \big(dist(P_1 P_2)\big)^2 = (x_2 - x_1)^2 + (y_2 - y_1)^2 $$
+        <p>Hvilket regnetrin mangler for at få selve afstandsformlen \(dist(P_1 P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\)?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="a"> Vi skal dividere med 2 på begge sider.</label><br>
+            <label><input type="radio" name="q4" value="b"> Vi skal tage kvadratroden på begge sider af lighedstegnet.</label><br>
+            <label><input type="radio" name="q4" value="c"> Vi skal fjerne parenteserne ved at slette eksponenterne (i anden).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Hvad er den modsatte regneoperation til at opløfte i anden (\(^2\))?</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da afstanden \(dist(P_1 P_2)\) er positiv, tager vi den positive kvadratrod på begge sider af lighedstegnet:
+            $$ dist(P_1 P_2) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+            <em>Hvorved sætningen er bevist (q.e.d.)!</em>
+        </div>
+    </div>
+
+    <!-- Trin 5: Udfordring / refleksion -->
+    <div class="card">
+        <span class="task-title">Trin 5: Hvad hvis punkterne bytter plads?</span>
+        <p>I tegningen ovenfor lå \(P_2\) oppe til højre for \(P_1\), så både \(x_2 - x_1\) og \(y_2 - y_1\) var positive tal. Men gælder beviset også, hvis \(P_2\) ligger nede til venstre for \(P_1\), så \(x_2 - x_1\) bliver et <strong>negativt</strong> tal?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q5" value="a"> Nej, for en længde må aldrig være negativ, så formlen virker kun i 1. kvadrant.</label><br>
+            <label><input type="radio" name="q5" value="b"> Ja! Fordi man kvadrerer (opløfter i anden) i formlen, bliver \((x_2 - x_1)^2\) altid positivt – uanset om forskellen er positiv eller negativ.</label><br>
+            <label><input type="radio" name="q5" value="c"> Ja, men kun hvis man husker at sætte et minus foran kvadratroden.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q5', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Prøv at sammenligne \((5 - 2)^2\) og \((2 - 5)^2\). Giver de det samme?</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(a^2 = (-a)^2\), vil \((x_2 - x_1)^2 = (x_1 - x_2)^2\). Det betyder, at rækkefølgen af punkterne er ligegyldig, og at formlen gælder i alle fire kvadranter!</div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>

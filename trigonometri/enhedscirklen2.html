@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhedscirklen – vinkler i grader</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+    <h1>Enhedscirklen</h1>
+
+    <p>
+        Brug eventuelt
+        <a href="https://www.desmos.com/calculator/xhmrrgeaut"
+           target="_blank" rel="noopener noreferrer">
+            enhedscirklen i Desmos
+        </a>
+        til at undersøge opgaverne. Arbejd med vinkler i grader.
+    </p>
+
+    <div class="formula-box">
+        <h2>Husk</h2>
+        <p>
+            Enhedscirklen har centrum \((0,0)\) og radius 1.
+            Når vinklen \(v\) måles fra den positive \(x\)-akse, har punktet
+            koordinaterne \((\cos(v),\sin(v))\).
+        </p>
+        <div class="formula-group">
+            <div><strong>Cosinus:</strong> Punktets \(x\)-koordinat.</div>
+            <div><strong>Sinus:</strong> Punktets \(y\)-koordinat.</div>
+            <div><strong>Vinkel:</strong> Måles her i grader.</div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">
+                Vis/skjul eksempel
+            </button>
+        </div>
+        <div id="example-1" class="example-block">
+            <h3>Eksempel</h3>
+            <p>
+                Ved \(v=90^\circ\) er punktet øverst på enhedscirklen:
+                \((0,1)\). Derfor er \(\cos(90^\circ)=0\) og
+                \(\sin(90^\circ)=1\).
+            </p>
+        </div>
+    </div>
+
+    <h2>Regneopgaver</h2>
+
+    <div class="card">
+        <span class="task-title">Opgave 1: Aflæs koordinater</span>
+        <p>
+            Ved vinklen \(v=0^\circ\) ligger punktet på den positive
+            \(x\)-akse. Hvad er punktets \(x\)-koordinat?
+        </p>
+        <div class="input-section">
+            <label for="q1">Punktets \(x\)-koordinat:</label>
+            <input type="number" id="q1" step="0.01" placeholder="Skriv dit svar">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 1)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box"><strong>Hint:</strong> Punktet ligger én enhed til højre for centrum.</div>
+        <div id="sol-q1" class="sol-box"><strong>Løsning:</strong> Punktet er \((1,0)\), så \(x\)-koordinaten er 1.</div>
+    </div>
+
+    <div class="card">
+        <span class="task-title">Opgave 2: Find sinus</span>
+        <p>
+            Ved vinklen \(v=90^\circ\) ligger punktet øverst på cirklen.
+            Bestem \(\sin(90^\circ)\).
+        </p>
+        <div class="input-section">
+            <label for="q2">Værdien af \(\sin(90^\circ)\):</label>
+            <input type="number" id="q2" step="0.01" placeholder="Skriv dit svar">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 1)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box"><strong>Hint:</strong> Sinus er punktets \(y\)-koordinat.</div>
+        <div id="sol-q2" class="sol-box"><strong>Løsning:</strong> Punktet er \((0,1)\), så \(\sin(90^\circ)=1\).</div>
+    </div>
+
+    <div class="card">
+        <span class="task-title">Opgave 3: Find cosinus</span>
+        <p>
+            Ved vinklen \(v=180^\circ\) ligger punktet længst til venstre
+            på enhedscirklen. Bestem \(\cos(180^\circ)\).
+        </p>
+        <div class="input-section">
+            <label for="q3">Værdien af \(\cos(180^\circ)\):</label>
+            <input type="number" id="q3" step="0.01" placeholder="Skriv dit svar">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', -1)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box"><strong>Hint:</strong> Cosinus er punktets \(x\)-koordinat.</div>
+        <div id="sol-q3" class="sol-box"><strong>Løsning:</strong> Punktet er \((-1,0)\), så \(\cos(180^\circ)=-1\).</div>
+    </div>
+
+    <div class="card">
+        <span class="task-title">Opgave 4: Aflæs en vinkel på 45°</span>
+        <p>
+            Brug enhedscirklen eller en tegning til at bestemme
+            \(\sin(45^\circ)\). Afrund til to decimaler.
+        </p>
+        <div class="input-section">
+            <label for="q4">Værdien af \(\sin(45^\circ)\):</label>
+            <input type="number" id="q4" step="0.01" placeholder="Skriv dit svar">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4', 0.71)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box"><strong>Hint:</strong> Ved \(45^\circ\) er \(x\)- og \(y\)-koordinaterne lige store.</div>
+        <div id="sol-q4" class="sol-box"><strong>Løsning:</strong> \(\sin(45^\circ)=\frac{\sqrt{2}}{2}\approx 0{,}71\).</div>
+    </div>
+
+    <h2>Vælg det rigtige udsagn</h2>
+
+    <div class="card">
+        <span class="task-title">Opgave 5: Sinus og cosinus</span>
+        <p>Hvilket udsagn er rigtigt?</p>
+        <div>
+            <label><input type="radio" name="q5" value="a"> Cosinus er punktets \(y\)-koordinat.</label><br>
+            <label><input type="radio" name="q5" value="b"> Sinus er punktets \(y\)-koordinat.</label><br>
+            <label><input type="radio" name="q5" value="c"> Punktet på enhedscirklen har altid positive koordinater.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkChoice('q5', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box"><strong>Hint:</strong> Punktet skrives \((\cos(v),\sin(v))\).</div>
+        <div id="sol-q5" class="sol-box"><strong>Løsning:</strong> Sinus er punktets \(y\)-koordinat.</div>
+    </div>
+
+    <div class="card">
+        <span class="task-title">Opgave 6: Fortegn i tredje kvadrant</span>
+        <p>Hvilket udsagn passer for en vinkel i tredje kvadrant?</p>
+        <div>
+            <label><input type="radio" name="q6" value="a"> Sinus og cosinus er begge positive.</label><br>
+            <label><input type="radio" name="q6" value="b"> Sinus er positiv, og cosinus er negativ.</label><br>
+            <label><input type="radio" name="q6" value="c"> Sinus og cosinus er begge negative.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkChoice('q6', 'c')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box"><strong>Hint:</strong> I tredje kvadrant er både \(x\)- og \(y\)-koordinaten negative.</div>
+        <div id="sol-q6" class="sol-box"><strong>Løsning:</strong> Cosinus er \(x\)-koordinaten, og sinus er \(y\)-koordinaten. Begge er negative i tredje kvadrant.</div>
+    </div>
+
+    <div class="card">
+        <span class="task-title">Til de hurtige: Tangens i første kvadrant</span>
+        <p>
+            For en vinkel på \(45^\circ\) gælder
+            \(\tan(v)=\frac{\sin(v)}{\cos(v)}\).
+            Bestem \(\tan(45^\circ)\).
+        </p>
+        <div class="input-section">
+            <label for="q7">Værdien af \(\tan(45^\circ)\):</label>
+            <input type="number" id="q7" step="0.01" placeholder="Skriv dit svar">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q7', 1)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q7')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q7')">Løsning</button>
+        </div>
+        <div id="feedback-q7" class="feedback"></div>
+        <div id="hint-q7" class="hint-box"><strong>Hint:</strong> Ved \(45^\circ\) er sinus og cosinus lige store.</div>
+        <div id="sol-q7" class="sol-box"><strong>Løsning:</strong> \(\tan(45^\circ)=\frac{\sin(45^\circ)}{\cos(45^\circ)}=1\).</div>
+    </div>
+</main>
+
+<script>
+    function toggleBox(id) {
+        const box = document.getElementById(id);
+        if (box) {
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById("feedback-" + id);
+        const userVal = parseFloat(input.value);
+
+        if (!Number.isFinite(userVal)) {
+            feedback.textContent = "Skriv et tal først.";
+            feedback.className = "feedback incorrect";
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.02) {
+            feedback.textContent = "Korrekt!";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Ikke helt. Prøv igen.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    function checkChoice(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById("feedback-" + name);
+
+        if (!selected) {
+            feedback.textContent = "Vælg et udsagn først.";
+            feedback.className = "feedback incorrect";
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = "Korrekt!";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Ikke helt. Prøv igen.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+</script>
+</body>
+</html>

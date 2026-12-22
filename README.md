@@ -10,6 +10,11 @@
 * [Sinusrelationen](https://mpsteenstrup.github.io/matematik/sinus.html)
 * [Cosinusrelationen](https://mpsteenstrup.github.io/matematik/cosinus.html)
 * [To ligninger](https://mpsteenstrup.github.io/matematik/to_ligninger.html)
+* [Afstand mellem to punkter bevis](https://mpsteenstrup.github.io/matematik/trigonometri/to_punkter_afstand_bevis.html)
+* [Afstand mellem to punkter opgaver](https://mpsteenstrup.github.io/matematik/trigonometri/to_punkter_afstand.html)
+
+
+
 
 
 ## Polynomier

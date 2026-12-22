@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afstand mellem to punkter</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Afstand mellem to punkter</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Afstandsformlen i planet</h3>
+        <p>Den korteste afstand mellem to punkter \(A(x_1, y_1)\) og \(B(x_2, y_2)\) i et koordinatsystem kaldes \(dist(AB)\) (eller \(|AB|\)) og findes ved hjælp af Pythagoras' sætning:</p>
+        $$ dist(AB) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+        <div class="formula-group">
+            <div><strong>Vandret afstand:</strong> \(|x_2 - x_1|\) er den ene katete i den retvinklede trekant.</div>
+            <div><strong>Lodret afstand:</strong> \(|y_2 - y_1|\) er den anden katete i den retvinklede trekant.</div>
+        </div>
+        <p>Brug det interaktive værktøj i GeoGebra til at trække i punkterne \(A\) og \(B\) og tjekke dine beregninger: <a href="https://www.geogebra.org/calculator/wq6aegnc" target="_blank" rel="noopener noreferrer">Åbn GeoGebra-aktiviteten</a>.</p>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Startpositionen i GeoGebra</h4>
+            <p>Når du åbner GeoGebra, ligger punkterne i \(A(2,1)\) og \(B(5,5)\). Vi indsætter koordinaterne i afstandsformlen:</p>
+            $$ dist(AB) = \sqrt{(5 - 2)^2 + (5 - 1)^2} = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5 $$
+            <p>Det passer præcis med teksten \(AB = 5\) på GeoGebra-figuren!</p>
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Negative koordinater</h4>
+            <p>Skal vi finde afstanden mellem \(A(-2, 3)\) og \(B(4, -5)\), skal vi passe ekstra godt på fortegnene (minus og minus giver plus):</p>
+            $$ dist(AB) = \sqrt{(4 - (-2))^2 + (-5 - 3)^2} = \sqrt{6^2 + (-8)^2} = \sqrt{36 + 64} = \sqrt{100} = 10 $$
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Aflæs og beregn</span>
+        <p>Træk punkterne i GeoGebra til \(A(1, 1)\) og \(B(7, 9)\). Beregn først afstanden \(dist(AB)\) i dit hæfte, og tjek derefter dit svar på GeoGebra-siden.</p>
+        <div class="input-section">
+            <label for="q1">\(dist(AB) = \)</label>
+            <input type="number" id="q1" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 10)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Forskellen på \(x\)-værdierne er \(7 - 1 = 6\), og forskellen på \(y\)-værdierne er \(9 - 1 = 8\). Sæt tallene ind i Pythagoras' sætning.</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(AB) = \sqrt{(7 - 1)^2 + (9 - 1)^2} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10 $$
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Negative koordinater</span>
+        <p>Placer punktet \(A\) i \((-2, 1)\) og punktet \(B\) i \((3, -11)\) i GeoGebra. Hvad er afstanden mellem \(A\) og \(B\)?</p>
+        <div class="input-section">
+            <label for="q2">\(dist(AB) = \)</label>
+            <input type="number" id="q2" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 13)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Husk at \((-11 - 1)^2 = (-12)^2 = 144\), da et negativt tal ganget med sig selv bliver positivt.</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(AB) = \sqrt{(3 - (-2))^2 + (-11 - 1)^2} = \sqrt{5^2 + (-12)^2} = \sqrt{25 + 144} = \sqrt{169} = 13 $$
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Afrundet decimaltal</span>
+        <p>Indstil punkterne til \(A(0, 0)\) og \(B(4, 3)\) – og flyt så \(B\) op til \((4, 6)\). Hvad er \(dist(AB)\) nu? Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q3">\(dist(AB) \approx \)</label>
+            <input type="number" id="q3" step="0.01" placeholder="Indtast svar (fx 7,21)...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 7.21)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Beregn \(\sqrt{4^2 + 6^2} = \sqrt{52}\) på lommeregneren, eller aflæs længden i GeoGebra og rund af til to decimaler.</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(AB) = \sqrt{(4 - 0)^2 + (6 - 0)^2} = \sqrt{16 + 36} = \sqrt{52} \approx 7{,}21 $$
+        </div>
+    </div>
+
+    <!-- Opgave 4 (Multiple choice / forståelse) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Vandrette og lodrette linjestykker</span>
+        <p>Forestil dig, at du trækker i punkterne i GeoGebra, så de har præcis samme \(y\)-koordinat: \(A(-4, 3)\) og \(B(5, 3)\). Hvilket udsagn beskriver nemmest, hvordan du finder afstanden?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="a"> Man lægger de to \(x\)-koordinater sammen: \(-4 + 5 = 1\).</label><br>
+            <label><input type="radio" name="q4" value="b"> Da linjestykket er vandret, er afstanden bare forskellen på \(x\)-koordinaterne: \(5 - (-4) = 9\).</label><br>
+            <label><input type="radio" name="q4" value="c"> Da \(y\)-koordinaterne er ens, er afstanden altid \(0\).</label><br>
+            <label><input type="radio" name="q4" value="d"> Man skal gange \(y\)-koordinaten med \(x\)-koordinaten.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Prøv at sætte \(A(-4,3)\) og \(B(5,3)\) i GeoGebra og tæl ternene mellem punkterne!</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Når \(y_1 = y_2\), bliver leddet \((y_2 - y_1)^2 = 0\). Linjestykket ligger vandret, så afstanden er ganske enkelt \(|x_2 - x_1| = |5 - (-4)| = 9\).</div>
+    </div>
+
+    <!-- Opgave 5 (Mere krævende) -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Find det ukendte koordinat</span>
+        <p>Punktet \(A\) ligger fast i \((2, 1)\). Punktet \(B\) ligger på den lodrette linje \(x = 8\), så det har koordinaterne \(B(8, y)\). Hvad skal \(y\) være (hvis \(B\) skal ligge over \(A\)), for at afstanden \(dist(AB)\) bliver præcis \(10\)?</p>
+        <div class="input-section">
+            <label for="q5">\(y = \)</label>
+            <input type="number" id="q5" step="1" placeholder="Indtast værdi for y...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 9)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt \(A(2,1)\) i GeoGebra, og træk \(B\) op og ned langs linjen \(x = 8\), indtil længden \(AB = 10\). Eller løs ligningen \(6^2 + (y - 1)^2 = 10^2\).</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi indsætter i afstandsformlen og kvadrerer på begge sider:
+            $$ 10 = \sqrt{(8 - 2)^2 + (y - 1)^2} \iff 100 = 6^2 + (y - 1)^2 \iff 64 = (y - 1)^2 $$
+            Da \(B\) skal ligge over \(A\) (\(y > 1\)), tager vi den positive kvadratrod:
+            $$ y - 1 = 8 \iff y = 9 $$
+            (Der findes faktisk også en løsning under \(A\), nemlig \(y = -7\)).
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
