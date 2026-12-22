@@ -18,7 +18,7 @@
 * [Afstand mellem punkt og linje bevis](https://mpsteenstrup.github.io/matematik/trigonometri/punkt_linje_bevis.html)
 * [Afstand mellem punkt og linje opgaver](https://mpsteenstrup.github.io/matematik/trigonometri/punkt_linje.html)
 * [Cirklens ligning opgaver](https://mpsteenstrup.github.io/matematik/trigonometri/cirkel.html)
-
+* [Cirklens og tangent](https://mpsteenstrup.github.io/matematik/trigonometri/cirkel_tangent.html)
 
 ## Polynomier
 

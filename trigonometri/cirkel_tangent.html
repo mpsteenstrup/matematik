@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirkel og tangent</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cirkel og tangent</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Hvornår er en linje tangent til en cirkel?</h3>
+        <p>En ret linje \(l: y = a \cdot x + b\) kan skære en cirkel i <strong>0</strong>, <strong>1</strong> eller <strong>2</strong> punkter. Når linjen rører cirklen i præcis ét punkt, kaldes den for en <em>tangent</em>.</p>
+        <div class="formula-group">
+            <div><strong>Metode 1 (Afstandsformlen):</strong> Linjen er tangent, hvis afstanden fra cirklens centrum \(C\) til linjen \(l\) er lig med cirklens radius: \(dist(C, l) = r\).</div>
+            <div><strong>Metode 2 (Ortogonalitet):</strong> En tangent står altid vinkelret (\(90^\circ\)) på radius \(CP\) i røringspunktet \(P\), dvs. \(a_{\text{tangent}} \cdot a_{CP} = -1\).</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Tjek med afstandsformlen</h4>
+            <p>En cirkel har centrum i \(C(3, -2)\) og radius \(r = 5\). Er linjen \(l: y = -\frac{3}{4}x + \frac{13}{2}\) tangent til cirklen?</p>
+            $$ dist(C, l) = \frac{|-\frac{3}{4} \cdot 3 + \frac{13}{2} - (-2)|}{\sqrt{(-\frac{3}{4})^2 + 1}} = \frac{|6{,}25|}{\sqrt{1{,}5625}} = \frac{6{,}25}{1{,}25} = 5 $$
+            <p>Da \(dist(C, l) = 5 = r\), er linjen tangent til cirklen.</p>
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Afstand mellem cirkel og linje</h4>
+            <p>Hvis en linje ligger <em>uden for</em> cirklen, er \(dist(C, l) > r\). Den korteste afstand mellem selve cirkelperiferien og linjen er da:</p>
+            $$ \text{Afstand} = dist(C, l) - r $$
+        </div>
+    </div>
+
+    <!-- Opgave 1 (Meget let / visuel forståelse) -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Afstand og beliggenhed</span>
+        <p>En cirkel har radius \(r = 5\) og centrum i \(C(0, 0)\). Du beregner afstanden fra centrum \(C\) til en linje \(l\) og får \(dist(C, l) = 3\).</p>
+        <p>Hvad kan du konkludere om linjen \(l\)'s placering i forhold til cirklen?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q1" value="a"> Linjen \(l\) ligger helt uden for cirklen (0 skæringspunkter).</label><br>
+            <label><input type="radio" name="q1" value="b"> Linjen \(l\) er tangent til cirklen (1 skæringspunkt).</label><br>
+            <label><input type="radio" name="q1" value="c"> Linjen \(l\) skærer cirklen i 2 punkter (danner en korde).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q1', 'c')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Sammenlign afstanden \(3\) med cirklens radius \(5\). Ligger linjen tættere på centrum end cirkelperiferien?</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(dist(C, l) = 3 < 5 = r\), går linjen igennem cirklens indre og skærer derfor cirklen i <strong>2 punkter</strong>.</div>
+    </div>
+
+    <!-- Opgave 2 (Let / ortogonalitet) -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Tangentens hældning</span>
+        <p>En cirkel har centrum i \(C(1, 2)\). Punktet \(P(3, 6)\) ligger på cirklen. Linjestykket (radius) fra \(C\) til \(P\) har hældningskoefficienten:</p>
+        $$ a_{CP} = \frac{6 - 2}{3 - 1} = \frac{4}{2} = 2 $$
+        <p>Hvad er hældningskoefficienten \(a_{\text{tangent}}\) for cirklens tangent i punktet \(P\)? Angiv svaret som et decimaltal.</p>
+        <div class="input-section">
+            <label for="q2">\(a_{\text{tangent}} = \)</label>
+            <input type="number" id="q2" step="0.01" placeholder="Indtast hældning...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', -0.5)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Tangenten står vinkelret på radius \(CP\), så \(a_{\text{tangent}} \cdot 2 = -1\).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da tangenten er ortogonal med radius \(CP\), gælder:
+            $$ a_{\text{tangent}} \cdot 2 = -1 \iff a_{\text{tangent}} = -\frac{1}{2} = -0{,}5 $$
+        </div>
+    </div>
+
+    <!-- Opgave 3 (Mellem: Tjek om en linje er tangent) -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Afgør om linjen er tangent</span>
+        <p>En cirkel har ligningen \((x - 2)^2 + (y + 5)^2 = 25\). En linje har ligningen \(l: y = \frac{3}{4}x - \frac{1}{4}\).</p>
+        <p>Beregn afstanden \(dist(C, l)\) fra cirklens centrum \(C\) til linjen \(l\), og afgør om linjen er tangent til cirklen.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q3" value="ja"> Ja, \(dist(C, l) = 5 = r\), så linjen er tangent.</label><br>
+            <label><input type="radio" name="q3" value="nej"> Nej, \(dist(C, l) \neq 5\), så linjen er ikke tangent.</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q3', 'ja')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Cirklens centrum er \(C(2, -5)\) og radius er \(r = \sqrt{25} = 5\). Sæt \(C(2, -5)\) og linjen \(l\) ind i afstandsformlen.</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi indsætter \(C(2, -5)\), \(a = 0{,}75\) og \(b = -0{,}25\) i afstandsformlen:
+            $$ dist(C, l) = \frac{|0{,}75 \cdot 2 - 0{,}25 - (-5)|}{\sqrt{0{,}75^2 + 1}} = \frac{|1{,}5 - 0{,}25 + 5|}{\sqrt{1{,}5625}} = \frac{6{,}25}{1{,}25} = 5 $$
+            Da \(dist(C, l) = 5 = r\), <strong>er</strong> linjen tangent til cirklen.
+        </div>
+    </div>
+
+    <!-- Opgave 4 (Samme karakter som den indsatte eksamensopgave) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Afstand til linje og bestemmelse af tangent</span>
+        <p>En cirkel er givet ved ligningen:</p>
+        $$ (x - 4)^2 + (y + 2)^2 = 36 $$
+        <p>og en linje \(l\) er givet ved ligningen \(y = \frac{1}{4}x + 5\).</p>
+        <!-- Indsæt evt. eksamensfiguren her: <img src="billeder/cirkel_tangent_eksamen.png" ...> -->
+
+        <p><strong>a)</strong> Bestem ved brug af en formel den korteste afstand mellem <em>cirklen</em> og linjen \(l\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q4a">Afstand \(\approx \)</label>
+            <input type="number" id="q4a" step="0.01" placeholder="Indtast afstand...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4a', 1.76)">Tjek svar (a)</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4a')">Hint (a)</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4a')">Løsning (a)</button>
+        </div>
+        <div id="feedback-q4a" class="feedback"></div>
+        <div id="hint-q4a" class="hint-box" style="display: none;"><strong>Hint:</strong> Find først afstanden \(dist(C, l)\) fra centrum \(C(4, -2)\) til linjen \(l\). Husk derefter at trække cirklens radius \(r = \sqrt{36} = 6\) fra!</div>
+        <div id="sol-q4a" class="sol-box" style="display: none;"><strong>Løsning (a):</strong> Centrum er \(C(4, -2)\) og radius er \(r = 6\). Afstanden fra centrum til \(l\) er:
+            $$ dist(C, l) = \frac{|0{,}25 \cdot 4 + 5 - (-2)|}{\sqrt{0{,}25^2 + 1}} = \frac{|1 + 5 + 2|}{\sqrt{1{,}0625}} = \frac{8}{\sqrt{1{,}0625}} \approx 7{,}76 $$
+            Afstanden mellem selve cirklen og linjen \(l\) er derfor \(7{,}76 - 6 = 1{,}76\).
+        </div>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+        <p>En anden linje \(m\) er givet ved ligningen \(y = \frac{1}{4}x + b\), hvor \(b > 0\).</p>
+        <p><strong>b)</strong> Bestem tallet \(b\), så linjen \(m\) er tangent til cirklen. Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q4b">\(b \approx \)</label>
+            <input type="number" id="q4b" step="0.01" placeholder="Indtast b...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q4b', 3.18)">Tjek svar (b)</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4b')">Hint (b)</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4b')">Løsning (b)</button>
+        </div>
+        <div id="feedback-q4b" class="feedback"></div>
+        <div id="hint-q4b" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt afstanden fra centrum \(C(4, -2)\) til linjen \(m\) lig med radius \(6\): \(\frac{|0{,}25 \cdot 4 + b - (-2)|}{\sqrt{1{,}0625}} = 6\). Løs ligningen for den positive værdi af \(b\).</div>
+        <div id="sol-q4b" class="sol-box" style="display: none;"><strong>Løsning (b):</strong> Linjen \(m\) er tangent, når \(dist(C, m) = r = 6\):
+            $$ \frac{|1 + b + 2|}{\sqrt{1{,}0625}} = 6 \iff |b + 3| = 6\sqrt{1{,}0625} \approx 6{,}18 $$
+            Da \(b > 0\), vælger vi den positive løsning:
+            $$ b + 3 = 6\sqrt{1{,}0625} \iff b = 6\sqrt{1{,}0625} - 3 \approx 3{,}18 $$
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.015) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
