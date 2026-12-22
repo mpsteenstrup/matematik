@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirklens ligning på normalform</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cirklens ligning på normalform</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Sætning – Cirklens ligning på normalform</h3>
+        <p>Cirklen med centrum i \(C(a, b)\) og radius \(r\) har ligningen:</p>
+        $$ (x - a)^2 + (y - b)^2 = r^2 $$
+        <div class="formula-group">
+            <div><strong>Centrum:</strong> \(C(a, b)\) – læg mærke til, at man skifter fortegn, når man aflæser \(a\) og \(b\) fra parenteserne!</div>
+            <div><strong>Radius:</strong> \(r\) – husk, at tallet på højresiden er \(r^2\), så du skal tage kvadratroden for at finde radius.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Opskriv ligningen</h4>
+            <p>En cirkel har centrum i \(C(3, -2)\) og radius \(r = 7\). Vi indsætter \(a = 3\), \(b = -2\) og \(r = 7\) i cirklens ligning:</p>
+            $$ (x - 3)^2 + (y - (-2))^2 = 7^2 \iff (x - 3)^2 + (y + 2)^2 = 49 $$
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Aflæs centrum og radius</h4>
+            <p>En cirkel har ligningen \((x + 1)^2 + (y - 4)^2 = 25\). Da der står \(+1\) i den første parentes, er \(a = -1\), og da der står \(-4\) i den anden parentes, er \(b = 4\). Højresiden er \(25\), så radius er \(r = \sqrt{25} = 5\). Centrum er altså \(C(-1, 4)\) og radius er \(5\).</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 (cirkel1.png) -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Aflæs cirklens ligning ud fra figur</span>
+        <p>Kig på cirklen \(c\) på figuren herunder, hvor centrum er markeret som punktet \(A\).</p>
+        <img src="billeder/cirkel1.png" alt="Cirkel med centrum i (2,2) og radius 2" style="max-width: 100%; width: 320px; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
+        <p>Hvilken ligning beskriver cirklen?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q1" value="a"> \((x + 2)^2 + (y + 2)^2 = 4\)</label><br>
+            <label><input type="radio" name="q1" value="b"> \((x - 2)^2 + (y - 2)^2 = 2\)</label><br>
+            <label><input type="radio" name="q1" value="c"> \((x - 2)^2 + (y - 2)^2 = 4\)</label><br>
+            <label><input type="radio" name="q1" value="d"> \((x - 2)^2 + (y - 2)^2 = 16\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q1', 'c')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Aflæs centrum \(A(a, b)\) og afstanden fra \(A\) ud til \(x\)- eller \(y\)-aksen (radius \(r\)). Husk at sætte \(r^2\) på højresiden!</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Centrum ligger i \(A(2, 2)\) og cirklen rører både \(x\)-aksen og \(y\)-aksen, så radius er \(r = 2\). Indsat i normalformen giver det:
+            $$ (x - 2)^2 + (y - 2)^2 = 2^2 \iff (x - 2)^2 + (y - 2)^2 = 4 $$
+        </div>
+    </div>
+
+    <!-- Opgave 2 (cirkel2.png) -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Cirkel med negativt centrum</span>
+        <p>Kig på cirklen \(c\) på figuren herunder, hvor centrum er markeret som punktet \(A(-4, 2)\), og læg mærke til, at cirklen går gennem punktet \((0, 6)\).</p>
+        <img src="billeder/cirkel2.png" alt="Cirkel med centrum i (-4,2) der går gennem (0,6)" style="max-width: 100%; width: 320px; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
+        <p>Hvad er værdien af \(r^2\) i cirklens ligning \((x + 4)^2 + (y - 2)^2 = r^2\)?</p>
+        <div class="input-section">
+            <label for="q2">\(r^2 = \)</label>
+            <input type="number" id="q2" step="1" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 32)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt koordinaterne fra punktet \((0, 6)\) ind på \(x\)'s og \(y\)'s plads i ligningen \((x + 4)^2 + (y - 2)^2 = r^2\), eller brug afstandsformlen mellem \(A(-4, 2)\) og \((0, 6)\).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi indsætter punktet \((0, 6)\) i ligningen for at finde \(r^2\):
+            $$ (0 + 4)^2 + (6 - 2)^2 = r^2 \iff 4^2 + 4^2 = r^2 \iff 16 + 16 = 32 $$
+            Cirklens ligning er altså \((x + 4)^2 + (y - 2)^2 = 32\) (og radius er \(r = \sqrt{32} \approx 5{,}66\)).
+        </div>
+    </div>
+
+    <!-- Opgave 3: Aflæs radius -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Bestem radius</span>
+        <p>En cirkel har ligningen \((x - 5)^2 + (y + 3)^2 = 81\). Hvad er cirklens radius \(r\)?</p>
+        <div class="input-section">
+            <label for="q3">\(r = \)</label>
+            <input type="number" id="q3" step="1" placeholder="Indtast radius...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 9)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Højresiden er lig med \(r^2\), så du skal tage kvadratroden af \(81\).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(r^2 = 81\) og radius er positiv, får vi \(r = \sqrt{81} = 9\).</div>
+    </div>
+
+    <!-- Opgave 4: Forståelse / fortegn -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Aflæs centrum</span>
+        <p>En cirkel har ligningen \((x + 6)^2 + (y - 1)^2 = 16\). Hvilket udsagn beskriver cirklens centrum \(C\) og radius \(r\) korrekt?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="a"> \(C(6, -1)\) og \(r = 4\)</label><br>
+            <label><input type="radio" name="q4" value="b"> \(C(-6, 1)\) og \(r = 4\)</label><br>
+            <label><input type="radio" name="q4" value="c"> \(C(-6, 1)\) og \(r = 16\)</label><br>
+            <label><input type="radio" name="q4" value="d"> \(C(6, 1)\) og \(r = 8\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Sammenlign med \((x - a)^2 + (y - b)^2 = r^2\). Omskriv \((x + 6)\) til \((x - (-6))\).</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi får \(a = -6\), \(b = 1\) og \(r = \sqrt{16} = 4\). Altså er \(C(-6, 1)\) og \(r = 4\).</div>
+    </div>
+
+    <!-- Opgave 5: Ligger punktet på cirklen? -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Ligger punktet på cirkelperiferien?</span>
+        <p>En cirkel har centrum i \(C(-3, 4)\) og går gennem punktet \(P(2, -8)\). Dermed er radius \(r = 13\), og cirklens ligning er \((x + 3)^2 + (y - 4)^2 = 169\).</p>
+        <p>Afgør ved at indsætte koordinaterne, om punktet \(Q(-8, -8)\) også ligger på cirkelperiferien.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q5" value="ja"> Ja, \(Q(-8, -8)\) ligger på cirklen</label><br>
+            <label><input type="radio" name="q5" value="nej"> Nej, \(Q(-8, -8)\) ligger ikke på cirklen</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q5', 'ja')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Beregn \((-8 + 3)^2 + (-8 - 4)^2\). Giver det præcis \(169\)?</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi indsætter \(x = -8\) og \(y = -8\) i venstresiden af cirklens ligning:
+            $$ (-8 + 3)^2 + (-8 - 4)^2 = (-5)^2 + (-12)^2 = 25 + 144 = 169 $$
+            Da venstresiden er lig med højresiden (\(169\)), ligger punktet \(Q(-8, -8)\) på cirkelperiferien.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
