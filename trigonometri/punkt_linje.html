@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afstand fra punkt til linje</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Afstand fra punkt til linje</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Sætning – Afstand fra punkt til linje</h3>
+        <p>Den korteste afstand fra linjen \(l\) med ligningen \(y = a \cdot x + b\) til punktet \(P(x_1, y_1)\) er givet ved følgende formel:</p>
+        $$ dist(P, l) = \frac{|a \cdot x_1 + b - y_1|}{\sqrt{a^2 + 1}} $$
+        <div class="formula-group">
+            <div><strong>Tælleren:</strong> Numerisk værdi \(|a \cdot x_1 + b - y_1|\) sørger for, at afstanden altid er positiv.</div>
+            <div><strong>Nævneren:</strong> \(\sqrt{a^2 + 1}\) afhænger kun af linjens hældningskoefficient \(a\).</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Punkt og linje</h4>
+            <p>Vi vil finde afstanden fra punktet \(P(2, 3)\) til linjen \(l: y = 3x - 5\). Vi indsætter \(a = 3\), \(b = -5\), \(x_1 = 2\) og \(y_1 = 3\) i formlen:</p>
+            $$ dist(P, l) = \frac{|3 \cdot 2 + (-5) - 3|}{\sqrt{3^2 + 1}} = \frac{|6 - 5 - 3|}{\sqrt{10}} = \frac{|-2|}{\sqrt{10}} = \frac{2}{\sqrt{10}} \approx 0{,}63 $$
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Afstand mellem to parallelle linjer</h4>
+            <p>Hvis to linjer er parallelle (samme \(a\)), kan man finde afstanden mellem dem ved at vælge et vilkårligt punkt på den ene linje (fx \(P(0, b)\) hvor den skærer \(y\)-aksen) og derefter beregne afstanden fra \(P\) til den anden linje.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Afstand fra punkt til linje</span>
+        <p>Bestem den korteste afstand fra punktet \(P(5, -1)\) til linjen \(z: y = -x - 4\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q1">\(dist(P, z) \approx \)</label>
+            <input type="number" id="q1" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q1', 5.66)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Her er \(a = -1\), \(b = -4\), \(x_1 = 5\) og \(y_1 = -1\). Husk at \(-(-1) = +1\) i tælleren, og at \((-1)^2 = 1\) i nævneren.</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(P, z) = \frac{|(-1) \cdot 5 + (-4) - (-1)|}{\sqrt{(-1)^2 + 1}} = \frac{|-5 - 4 + 1|}{\sqrt{2}} = \frac{|-8|}{\sqrt{2}} = \frac{8}{\sqrt{2}} \approx 5{,}66 $$
+        </div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Linje gennem origo</span>
+        <p>Bestem den korteste afstand fra punktet \(Q(2, 4)\) til linjen \(w: y = 4x\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q2">\(dist(Q, w) \approx \)</label>
+            <input type="number" id="q2" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q2', 0.97)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Da linjen er \(y = 4x\), er \(a = 4\) og \(b = 0\). Indsæt \(x_1 = 2\) og \(y_1 = 4\).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(Q, w) = \frac{|4 \cdot 2 + 0 - 4|}{\sqrt{4^2 + 1}} = \frac{|8 - 4|}{\sqrt{17}} = \frac{4}{\sqrt{17}} \approx 0{,}97 $$
+        </div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Afstand mellem parallelle linjer</span>
+        <p>Linjerne \(l: y = -2x + 3\) og \(m: y = -2x + 8\) er parallelle. Find den korteste afstand mellem de to linjer ved at vælge punktet \(P(0, 3)\) på linjen \(l\) og beregne afstanden til \(m\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q3">\(dist(l, m) \approx \)</label>
+            <input type="number" id="q3" step="0.01" placeholder="Indtast svar...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q3', 2.24)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Brug punktet \(P(0, 3)\) i formlen for linjen \(m: y = -2x + 8\) (her er \(a = -2\) og \(b = 8\)).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(P, m) = \frac{|(-2) \cdot 0 + 8 - 3|}{\sqrt{(-2)^2 + 1}} = \frac{|5|}{\sqrt{5}} = \frac{5}{\sqrt{5}} = \sqrt{5} \approx 2{,}24 $$
+        </div>
+    </div>
+
+    <!-- Opgave 4 (Forståelse / multiple choice) -->
+    <div class="card">
+        <span class="task-title">Opgave 4: Når afstanden er nul</span>
+        <p>Du bruger afstandsformlen på et punkt \(P\) og en linje \(l\), og du får resultatet \(dist(P, l) = 0\). Hvilket udsagn er rigtigt?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="a"> Linjen \(l\) er lodret.</label><br>
+            <label><input type="radio" name="q4" value="b"> Punktet \(P\) ligger præcis på linjen \(l\).</label><br>
+            <label><input type="radio" name="q4" value="c"> Linjens hældningskoefficient \(a\) er \(0\).</label><br>
+            <label><input type="radio" name="q4" value="d"> Du må have regnet forkert, for afstanden kan aldrig være \(0\).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Hvornår bliver tælleren \(|a \cdot x_1 + b - y_1|\) lig med \(0\)?</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Brøken er kun \(0\), når tælleren er \(0\), dvs. \(a \cdot x_1 + b - y_1 = 0 \iff y_1 = a \cdot x_1 + b\). Det betyder netop, at punktet \(P(x_1, y_1)\) ligger på linjen \(l\).</div>
+    </div>
+
+    <!-- Opgave 5 (Mere krævende: ukendt k) -->
+    <div class="card">
+        <span class="task-title">Opgave 5: Find det ukendte koordinat \(k\)</span>
+        <p>Vi ser på punktet \(P(5, k)\) og linjen \(l: y = 3x - 8\). Bestem den <strong>største</strong> værdi af \(k\), så afstanden mellem \(P\) og \(l\) er lig med \(3\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q5">\(k \approx \)</label>
+            <input type="number" id="q5" step="0.01" placeholder="Indtast største værdi for k...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 16.49)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Indsæt \(x_1 = 5\) og \(y_1 = k\) i formlen, og sæt den lig med \(3\): \(\frac{|7 - k|}{\sqrt{10}} = 3\). Da der er numerisk værdi, får du to løsninger: \(7 - k = 3\sqrt{10}\) og \(7 - k = -3\sqrt{10}\).</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi sætter op i afstandsformlen:
+            $$ \frac{|3 \cdot 5 - 8 - k|}{\sqrt{3^2 + 1}} = 3 \iff \frac{|7 - k|}{\sqrt{10}} = 3 \iff |7 - k| = 3\sqrt{10} $$
+            Det giver to muligheder (et punkt over linjen og et punkt under linjen):
+            <ul>
+                <li>\(7 - k = 3\sqrt{10} \iff k = 7 - 3\sqrt{10} \approx -2{,}49\)</li>
+                <li>\(7 - k = -3\sqrt{10} \iff k = 7 + 3\sqrt{10} \approx 16{,}49\)</li>
+            </ul>
+            Den største værdi er altså \(k \approx 16{,}49\).
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>

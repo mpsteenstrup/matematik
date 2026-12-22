@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ortogonale linjer</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ortogonale linjer</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Sætning – Ortogonale linjer</h3>
+        <p>To rette linjer med ligningerne \(y = a \cdot x + b\) og \(y = c \cdot x + d\) er ortogonale (står vinkelret på hinanden), hvis der gælder, at:</p>
+        $$ a \cdot c = -1 $$
+        <div class="formula-group">
+            <div><strong>Betydning:</strong> Produktet af de to linjers hældningskoefficienter skal være lig med \(-1\).</div>
+            <div><strong>Husketip:</strong> Skæringspunkterne med \(y\)-aksen (\(b\) og \(d\)) har ingen betydning for, om linjerne er ortogonale.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
+            <button class="btn-example" onclick="toggleBox('example-2')">Vis/Skjul Eksempel 2</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: none;">
+            <h4>Eksempel 1: Tjek med hele tal og brøk</h4>
+            <p>Vi vil undersøge, om linjerne \(l: y = 4x - 5\) og \(m: y = -\frac{1}{4}x + 2\) er ortogonale. Vi ganger de to hældningskoefficienter med hinanden:</p>
+            $$ a \cdot c = 4 \cdot \left(-\frac{1}{4}\right) = -1 $$
+            <p>Da produktet er \(-1\), er linjerne \(l\) og \(m\) ortogonale.</p>
+        </div>
+
+        <div id="example-2" class="example-block" style="display: none;">
+            <h4>Eksempel 2: Når de ikke er ortogonale</h4>
+            <p>Vi ser på linjerne \(l: y = 2x + 1\) og \(m: y = -2x + 3\). Vi ganger hældningskoefficienterne:</p>
+            $$ a \cdot c = 2 \cdot (-2) = -4 \neq -1 $$
+            <p>Selvom den ene hældning er positiv og den anden negativ, giver produktet ikke \(-1\). Linjerne er altså <em>ikke</em> ortogonale.</p>
+        </div>
+    </div>
+
+    <!-- Opgave 1 -->
+    <div class="card">
+        <span class="task-title">Opgave 1: Heltal med modsat fortegn</span>
+        <p>Vurder, om de to linjer \(l: y = 2x - 5\) og \(m: y = -2x + 3\) er ortogonale.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q1" value="ja"> Ja, de er ortogonale</label><br>
+            <label><input type="radio" name="q1" value="nej"> Nej, de er ikke ortogonale</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q1', 'nej')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Aflæs hældningskoefficienterne \(a\) og \(c\) (tallene foran \(x\)), og gang dem sammen. Giver det \(-1\)?</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi har \(a = 2\) og \(c = -2\). Produktet er \(a \cdot c = 2 \cdot (-2) = -4\). Da \(-4 \neq -1\), er linjerne <strong>ikke</strong> ortogonale.</div>
+    </div>
+
+    <!-- Opgave 2 -->
+    <div class="card">
+        <span class="task-title">Opgave 2: Enkelt fortegnsskift</span>
+        <p>Vurder, om de to linjer \(l: y = -x + 1\) og \(m: y = x + 3\) er ortogonale.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q2" value="ja"> Ja, de er ortogonale</label><br>
+            <label><input type="radio" name="q2" value="nej"> Nej, de er ikke ortogonale</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q2', 'ja')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Når der står \(-x\) er hældningskoefficienten \(-1\), og når der står \(x\) er hældningskoefficienten \(1\).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi har \(a = -1\) og \(c = 1\). Produktet er \(a \cdot c = (-1) \cdot 1 = -1\). Da produktet er \(-1\), <strong>er</strong> linjerne ortogonale.</div>
+    </div>
+
+    <!-- Opgave 3 -->
+    <div class="card">
+        <span class="task-title">Opgave 3: Heltal og brøk</span>
+        <p>Vurder, om de to linjer \(l: y = 5x + 8\) og \(m: y = -\frac{1}{5}x + 3\) er ortogonale.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q3" value="ja"> Ja, de er ortogonale</label><br>
+            <label><input type="radio" name="q3" value="nej"> Nej, de er ikke ortogonale</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q3', 'ja')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Gang \(5\) med brøken \(-\frac{1}{5}\).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi har \(a = 5\) og \(c = -\frac{1}{5}\). Produktet er \(a \cdot c = 5 \cdot \left(-\frac{1}{5}\right) = -\frac{5}{5} = -1\). Linjerne <strong>er</strong> altså ortogonale.</div>
+    </div>
+
+    <!-- Opgave 4 -->
+    <div class="card">
+        <span class="task-title">Opgave 4: To brøker</span>
+        <p>Vurder, om de to linjer \(l: y = \frac{2}{3}x - 4\) og \(m: y = -\frac{3}{2}x + 1\) er ortogonale.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="ja"> Ja, de er ortogonale</label><br>
+            <label><input type="radio" name="q4" value="nej"> Nej, de er ikke ortogonale</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'ja')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Når du ganger to brøker, ganger du tæller med tæller og nævner med nævner.</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi har \(a = \frac{2}{3}\) og \(c = -\frac{3}{2}\). Produktet er \(a \cdot c = \frac{2}{3} \cdot \left(-\frac{3}{2}\right) = -\frac{6}{6} = -1\). Linjerne <strong>er</strong> ortogonale.</div>
+    </div>
+
+    <!-- Opgave 5 (Vandret linje) -->
+    <div class="card">
+        <span class="task-title">Opgave 5: En vandret linje</span>
+        <p>Vurder, om de to linjer \(l: y = x\) og \(m: y = 6\) er ortogonale.</p>
+        <div class="input-section">
+            <label><input type="radio" name="q5" value="ja"> Ja, de er ortogonale</label><br>
+            <label><input type="radio" name="q5" value="nej"> Nej, de er ikke ortogonale</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q5', 'nej')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Linjen \(m: y = 6\) kan skrives som \(y = 0 \cdot x + 6\), så dens hældningskoefficient er \(0\).</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi har \(a = 1\) og \(c = 0\). Produktet er \(a \cdot c = 1 \cdot 0 = 0 \neq -1\). (Geometrisk danner de en vinkel på \(45^\circ\), ikke \(90^\circ\)). Linjerne er <strong>ikke</strong> ortogonale.</div>
+    </div>
+
+    <!-- Opgave 6 (Mere krævende: find ukendt hældning) -->
+    <div class="card">
+        <span class="task-title">Opgave 6: Bestem den ukendte hældning</span>
+        <p>Linjen \(k\) har ligningen \(y = 4x - 2\). En anden linje \(z\) med ligningen \(y = c \cdot x + 5\) skal være ortogonal med \(k\). Hvad skal \(c\) være? Angiv svaret som et decimaltal.</p>
+        <div class="input-section">
+            <label for="q6">\(c = \)</label>
+            <input type="number" id="q6" step="0.01" placeholder="Indtast værdi for c...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q6', -0.25)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q6')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q6')">Løsning</button>
+        </div>
+        <div id="feedback-q6" class="feedback"></div>
+        <div id="hint-q6" class="hint-box" style="display: none;"><strong>Hint:</strong> Løs ligningen \(4 \cdot c = -1\) ved at dividere med \(4\) på begge sider.</div>
+        <div id="sol-q6" class="sol-box" style="display: none;"><strong>Løsning:</strong> For at linjerne skal være ortogonale, skal produktet af hældningerne være \(-1\):
+            $$ 4 \cdot c = -1 \iff c = -\frac{1}{4} = -0{,}25 $$
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>

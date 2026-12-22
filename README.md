@@ -13,7 +13,10 @@
 * [Afstand mellem to punkter bevis](https://mpsteenstrup.github.io/matematik/trigonometri/to_punkter_afstand_bevis.html)
 * [Afstand mellem to punkter opgaver](https://mpsteenstrup.github.io/matematik/trigonometri/to_punkter_afstand.html)
 
+* [Ortogonale](https://mpsteenstrup.github.io/matematik/trigonometri/ortogonale.html)
 
+* [Afstand mellem punkt og linje bevis](https://mpsteenstrup.github.io/matematik/trigonometri/punkt_linje_bevis.html)
+* [Afstand mellem punkt og linje opgaver](https://mpsteenstrup.github.io/matematik/trigonometri/punkt_linje.html)
 
 
 
