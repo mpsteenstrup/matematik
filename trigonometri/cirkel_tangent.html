@@ -23,6 +23,7 @@
             <div><strong>Metode 1 (Afstandsformlen):</strong> Linjen er tangent, hvis afstanden fra cirklens centrum \(C\) til linjen \(l\) er lig med cirklens radius: \(dist(C, l) = r\).</div>
             <div><strong>Metode 2 (Ortogonalitet):</strong> En tangent står altid vinkelret (\(90^\circ\)) på radius \(CP\) i røringspunktet \(P\), dvs. \(a_{\text{tangent}} \cdot a_{CP} = -1\).</div>
         </div>
+        <img src="billeder/cirkel_tangent.png" alt="De tre mulige beliggenheder mellem en cirkel og en linje: 0, 1 og 2 skæringspunkter" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
 
         <div class="btn-group">
             <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Eksempel 1</button>
@@ -47,6 +48,7 @@
     <div class="card">
         <span class="task-title">Opgave 1: Afstand og beliggenhed</span>
         <p>En cirkel har radius \(r = 5\) og centrum i \(C(0, 0)\). Du beregner afstanden fra centrum \(C\) til en linje \(l\) og får \(dist(C, l) = 3\).</p>
+        <img src="billeder/cirkel_opg1.png" alt="Cirkel med centrum i (0,0) og radius 5 samt en linje i afstand 3 fra centrum" style="max-width: 100%; width: 320px; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
         <p>Hvad kan du konkludere om linjen \(l\)'s placering i forhold til cirklen?</p>
         <div class="input-section">
             <label><input type="radio" name="q1" value="a"> Linjen \(l\) ligger helt uden for cirklen (0 skæringspunkter).</label><br>
@@ -68,6 +70,7 @@
         <span class="task-title">Opgave 2: Tangentens hældning</span>
         <p>En cirkel har centrum i \(C(1, 2)\). Punktet \(P(3, 6)\) ligger på cirklen. Linjestykket (radius) fra \(C\) til \(P\) har hældningskoefficienten:</p>
         $$ a_{CP} = \frac{6 - 2}{3 - 1} = \frac{4}{2} = 2 $$
+        <img src="billeder/cirkel_opg2.png" alt="Cirkel med centrum C(1,2), punktet P(3,6) og tangenten i P vinkelret på radius CP" style="max-width: 100%; width: 320px; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
         <p>Hvad er hældningskoefficienten \(a_{\text{tangent}}\) for cirklens tangent i punktet \(P\)? Angiv svaret som et decimaltal.</p>
         <div class="input-section">
             <label for="q2">\(a_{\text{tangent}} = \)</label>
@@ -113,7 +116,7 @@
         <p>En cirkel er givet ved ligningen:</p>
         $$ (x - 4)^2 + (y + 2)^2 = 36 $$
         <p>og en linje \(l\) er givet ved ligningen \(y = \frac{1}{4}x + 5\).</p>
-        <!-- Indsæt evt. eksamensfiguren her: <img src="billeder/cirkel_tangent_eksamen.png" ...> -->
+        <p>Brug GeoGebra-aktiviteten til at udforske cirklen og linjen, mens du regner opgaven: <a href="https://www.geogebra.org/calculator/kgduxkuv" target="_blank" rel="noopener noreferrer">Åbn Opgave 4 i GeoGebra</a>.</p>
 
         <p><strong>a)</strong> Bestem ved brug af en formel den korteste afstand mellem <em>cirklen</em> og linjen \(l\). Angiv svaret med to decimaler.</p>
         <div class="input-section">
@@ -146,7 +149,7 @@
             <button class="btn-sol" onclick="toggleBox('sol-q4b')">Løsning (b)</button>
         </div>
         <div id="feedback-q4b" class="feedback"></div>
-        <div id="hint-q4b" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt afstanden fra centrum \(C(4, -2)\) til linjen \(m\) lig med radius \(6\): \(\frac{|0{,}25 \cdot 4 + b - (-2)|}{\sqrt{1{,}0625}} = 6\). Løs ligningen for den positive værdi af \(b\).</div>
+        <div id="hint-q4b" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt afstanden fra centrum \(C(4, -2)\) til linjen \(m\) lig med radius \(6\): \(\frac{|0{,}25 \cdot 4 + b - (-2)|}{\sqrt{1{,}0625}} = 6\). Løs ligningen for den positive værdi af \(b\). Du kan også tjekke med skyderen i GeoGebra!</div>
         <div id="sol-q4b" class="sol-box" style="display: none;"><strong>Løsning (b):</strong> Linjen \(m\) er tangent, når \(dist(C, m) = r = 6\):
             $$ \frac{|1 + b + 2|}{\sqrt{1{,}0625}} = 6 \iff |b + 3| = 6\sqrt{1{,}0625} \approx 6{,}18 $$
             Da \(b > 0\), vælger vi den positive løsning:
