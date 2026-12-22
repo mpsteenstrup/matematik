@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bevis for afstand fra punkt til linje</title>
+    <!-- Link til ekstern style.css jf. retningslinjerne -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- MathJax til matematikvisning -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bevis: Afstand fra punkt til linje</h1>
+
+    <!-- Teoriboks -->
+    <div class="formula-box">
+        <h3>Sætning: Afstand fra punkt til linje</h3>
+        <p>Den korteste afstand fra linjen \(l\) med ligningen \(y = a \cdot x + b\) til punktet \(P(x_1, y_1)\) er givet ved formlen:</p>
+        $$ dist(P, l) = \frac{|a \cdot x_1 + b - y_1|}{\sqrt{a^2 + 1}} $$
+        <div class="formula-group">
+            <div><strong>Idéen i beviset:</strong> Vi danner to retvinklede trekanter, som viser sig at være <em>ensvinklede</em>. Ved at sammenligne forholdet mellem deres ensbenævnte sider finder vi \(dist(P, l)\).</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-example" onclick="toggleBox('example-1')">Vis/Skjul Bogens tegninger</button>
+        </div>
+
+        <div id="example-1" class="example-block" style="display: block;">
+            <h4>Bevisets tre faser</h4>
+            <p>Følg de tre deltegninger fra venstre mod højre, mens du arbejder dig igennem spørgsmålene nedenfor:</p>
+            <img src="billeder/punkt_linje.png" alt="Tre figurer der viser beviset for afstand fra punkt til linje med en grøn og en lilla retvinklet trekant" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+    </div>
+
+    <!-- Trin 1 -->
+    <div class="card">
+        <span class="task-title">Trin 1: Den korteste afstand (venstre figur)</span>
+        <p>Se på den første (venstre) figur med linjen \(l: y = a \cdot x + b\) og punktet \(P(x_1, y_1)\). Den korteste afstand \(dist(P, l)\) er markeret med rødt.</p>
+        <p>Hvordan ligger det røde linjestykke i forhold til linjen \(l\)?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q1" value="a"> Det ligger parallelt med \(x\)-aksen.</label><br>
+            <label><input type="radio" name="q1" value="b"> Det står vinkelret (\(90^\circ\)) på linjen \(l\).</label><br>
+            <label><input type="radio" name="q1" value="c"> Det går lodret op fra \(P\) til linjen \(l\).</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q1', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q1')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q1')">Løsning</button>
+        </div>
+        <div id="feedback-q1" class="feedback"></div>
+        <div id="hint-q1" class="hint-box" style="display: none;"><strong>Hint:</strong> Kig på det lille vinkeltegn, der hvor det røde linjestykke møder den blå linje.</div>
+        <div id="sol-q1" class="sol-box" style="display: none;"><strong>Løsning:</strong> Den korteste afstand fra et punkt til en linje er altid den <em>vinkelrette</em> afstand på linjen.</div>
+    </div>
+
+    <!-- Trin 2 -->
+    <div class="card">
+        <span class="task-title">Trin 2: Den grønne trekant (midterste figur)</span>
+        <p>Fra punktet \(P(x_1, y_1)\) tegner vi nu et lodret linjestykke op til linjen \(l\). De mødes i punktet \(S\). Dermed dannes den store, grønne retvinklede trekant.</p>
+        <p>Hvad må \(y\)-koordinaten til punktet \(S\) være, når \(S\) har samme \(x\)-koordinat som \(P\) (altså \(x_1\)) og ligger på linjen \(l: y = a \cdot x + b\)?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q2" value="a"> \(S(x_1, y_1)\)</label><br>
+            <label><input type="radio" name="q2" value="b"> \(S(x_1, a \cdot x_1 + b)\)</label><br>
+            <label><input type="radio" name="q2" value="c"> \(S(a \cdot x_1 + b, y_1)\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q2', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q2')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q2')">Løsning</button>
+        </div>
+        <div id="feedback-q2" class="feedback"></div>
+        <div id="hint-q2" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt \(x = x_1\) ind i linjens ligning \(y = a \cdot x + b\).</div>
+        <div id="sol-q2" class="sol-box" style="display: none;"><strong>Løsning:</strong> Da \(S\) ligger på linjen med \(x\)-koordinat \(x_1\), får \(S\) koordinatsættet \(S(x_1, a \cdot x_1 + b)\). Den lodrette afstand fra \(P\) til \(S\) bliver derfor \(|a \cdot x_1 + b - y_1|\) (vi bruger numerisk værdi, så afstanden altid er positiv, uanset om \(P\) ligger over eller under linjen).</div>
+    </div>
+
+    <!-- Trin 3 -->
+    <div class="card">
+        <span class="task-title">Trin 3: Den lilla trekant (højre figur)</span>
+        <p>Inde i den grønne trekant tegner vi en mindre, lilla retvinklet trekant ud fra linjen \(l\). Vi vælger, at dens vandrette katete har længden \(1\). Da linjens hældningskoefficient er \(a\), bliver den lodrette katete lig med \(a\).</p>
+        <p>Hvad bliver længden af hypotenusen i den lilla trekant ifølge Pythagoras' sætning?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q3" value="a"> \(a + 1\)</label><br>
+            <label><input type="radio" name="q3" value="b"> \(\sqrt{a^2 + 1}\)</label><br>
+            <label><input type="radio" name="q3" value="c"> \(a^2 + 1^2\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q3', 'b')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q3')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q3')">Løsning</button>
+        </div>
+        <div id="feedback-q3" class="feedback"></div>
+        <div id="hint-q3" class="hint-box" style="display: none;"><strong>Hint:</strong> Brug \(c = \sqrt{k_1^2 + k_2^2}\) med kateterne \(1\) og \(a\).</div>
+        <div id="sol-q3" class="sol-box" style="display: none;"><strong>Løsning:</strong> Pythagoras' sætning giver \(\text{hypotenuse} = \sqrt{a^2 + 1^2} = \sqrt{a^2 + 1}\).</div>
+    </div>
+
+    <!-- Trin 4 -->
+    <div class="card">
+        <span class="task-title">Trin 4: Ensvinklede trekanter og selve formlen</span>
+        <p>Den store grønne trekant og den lille lilla trekant er <strong>ensvinklede</strong>, fordi de begge har en ret vinkel (\(90^\circ\)) samt en vinkel, der ligger op ad den samme linje \(l\) og en lodret linje.</p>
+        <p>Forholdet mellem to ensbenævnte sider er det samme i ensvinklede trekanter. Sammenligner vi den <em>korte katete</em> og <em>hypotenusen</em> i de to trekanter, får vi:</p>
+        <ul>
+            <li>Grøn trekant: kort katete = \(dist(P, l)\), hypotenuse = \(|a \cdot x_1 + b - y_1|\)</li>
+            <li>Lilla trekant: kort katete = \(1\), hypotenuse = \(\sqrt{a^2 + 1}\)</li>
+        </ul>
+        <p>Hvilken ligning giver det?</p>
+        <div class="input-section">
+            <label><input type="radio" name="q4" value="a"> \(\dfrac{dist(P, l)}{|a \cdot x_1 + b - y_1|} = \dfrac{1}{\sqrt{a^2 + 1}}\)</label><br>
+            <label><input type="radio" name="q4" value="b"> \(\dfrac{dist(P, l)}{1} = \dfrac{\sqrt{a^2 + 1}}{|a \cdot x_1 + b - y_1|}\)</label><br>
+            <label><input type="radio" name="q4" value="c"> \(dist(P, l) \cdot \sqrt{a^2 + 1} = 1\)</label>
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkRadio('q4', 'a')">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q4')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q4')">Løsning</button>
+        </div>
+        <div id="feedback-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box" style="display: none;"><strong>Hint:</strong> Sæt \(\frac{\text{kort katete}}{\text{hypotenuse}}\) for den grønne trekant lig med \(\frac{\text{kort katete}}{\text{hypotenuse}}\) for den lilla trekant.</div>
+        <div id="sol-q4" class="sol-box" style="display: none;"><strong>Løsning:</strong> Vi sætter forholdene lig med hinanden og ganger med \(|a \cdot x_1 + b - y_1|\) på begge sider:
+            $$ \frac{dist(P, l)}{|a \cdot x_1 + b - y_1|} = \frac{1}{\sqrt{a^2 + 1}} \iff dist(P, l) = \frac{|a \cdot x_1 + b - y_1|}{\sqrt{a^2 + 1}} $$
+            <em>Hvorved sætningen er bevist (q.e.d.)!</em>
+        </div>
+    </div>
+
+    <!-- Trin 5: Afprøv formlen -->
+    <div class="card">
+        <span class="task-title">Trin 5: Afprøv formlen på et eksempel</span>
+        <p>Brug formlen, du lige har bevist, til at beregne afstanden fra punktet \(P(1, 2)\) til linjen \(l: y = 3x + 4\). Angiv svaret med to decimaler.</p>
+        <div class="input-section">
+            <label for="q5">\(dist(P, l) \approx \)</label>
+            <input type="number" id="q5" step="0.01" placeholder="Indtast svar (fx 1,58)...">
+        </div>
+        <div class="btn-group">
+            <button class="btn-check" onclick="checkAnswer('q5', 1.58)">Tjek svar</button>
+            <button class="btn-hint" onclick="toggleBox('hint-q5')">Hint</button>
+            <button class="btn-sol" onclick="toggleBox('sol-q5')">Løsning</button>
+        </div>
+        <div id="feedback-q5" class="feedback"></div>
+        <div id="hint-q5" class="hint-box" style="display: none;"><strong>Hint:</strong> Her er \(a = 3\), \(b = 4\), \(x_1 = 1\) og \(y_1 = 2\). Sæt tallene ind i tæller og nævner og rund af til to decimaler.</div>
+        <div id="sol-q5" class="sol-box" style="display: none;"><strong>Løsning:</strong>
+            $$ dist(P, l) = \frac{|3 \cdot 1 + 4 - 2|}{\sqrt{3^2 + 1}} = \frac{|5|}{\sqrt{10}} = \frac{5}{\sqrt{10}} \approx 1{,}58 $$
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === 'none' || el.style.display === '') {
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById('feedback-' + id);
+        const userVal = parseFloat(input.value.replace(',', '.'));
+
+        if (isNaN(userVal)) {
+            feedback.textContent = 'Indtast venligst et tal.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (Math.abs(userVal - correctVal) < 0.011) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkRadio(name, correctVal) {
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+        const feedback = document.getElementById('feedback-' + name);
+
+        if (!selected) {
+            feedback.textContent = 'Vælg venligst et udsagn.';
+            feedback.className = 'feedback incorrect';
+            return;
+        }
+
+        if (selected.value === correctVal) {
+            feedback.textContent = 'Rigtigt! Flot klaret.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = 'Ikke helt rigtigt. Prøv igen, eller brug hintet.';
+            feedback.className = 'feedback incorrect';
+        }
+    }
+</script>
+
+</body>
+</html>
